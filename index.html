@@ -4596,12 +4596,46 @@ async function token(){
  const renew=async()=>{
   const ok=fresh();if(ok)return ok;
   if(!cloud.session)throw Object.assign(new Error('signed out'),{status:401});
-  try{keepSession(session(await api('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:cloud.session.refresh}})));return cloud.session.access}
+  try{keepSession({...session(await api('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:cloud.session.refresh}})),tg:cloud.session.tg});return cloud.session.access}
   catch(e){if(e.status>=400&&e.status<500){keepSession(null);cloud.profile=null;toast('Вход истёк. Войди через Telegram ещё раз.')}throw e}
  };
  return fresh()||(navigator.locks?.request?navigator.locks.request(SESSION,renew):renew());
 }
 const rpc=async(name,body={},more={})=>api('/rest/v1/rpc/'+name,{body,token:await token(),...more});
+
+// Игра внутри Telegram: кнопка в боте открывает её с подписанными данными о том, кто пришёл.
+// Подпись проверяет сервер. Номер из этих данных здесь нужен только для сравнения с прошлым входом.
+const mini=(()=>{
+ const data=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData')||'';
+ if(!data)return null;
+ let id=0;try{id=JSON.parse(new URLSearchParams(data).get('user')).id}catch{}
+ const post=(eventType,eventData='')=>{try{
+  if(window.TelegramWebviewProxy)TelegramWebviewProxy.postEvent(eventType,JSON.stringify(eventData));
+  else if(window.external&&'notify' in window.external)window.external.notify(JSON.stringify({eventType,eventData}));
+  else if(parent!==window)parent.postMessage(JSON.stringify({eventType,eventData}),'https://web.telegram.org');
+ }catch{}};
+ return {data,id,post};
+})();
+if(mini){
+ mini.post('web_app_ready');mini.post('web_app_expand');
+ mini.post('web_app_setup_swipe_behavior',{allow_vertical_swipe:false}); // иначе карта, которую тянут вниз, закроет игру
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href^="https://t.me/"]');if(!a)return;
+  e.preventDefault();const u=new URL(a.href);mini.post('web_app_open_tg_link',{path_full:u.pathname+u.search});
+ });
+}
+async function miniLogin(){
+ const r=await api('/functions/v1/telegram',{body:{action:'app',data:mini.data}});
+ if(r.status!=='ok')throw Object.assign(new Error('old'),{old:true});
+ keepSession({...session(await api('/auth/v1/verify',{body:{type:'email',token_hash:r.token_hash}})),tg:mini.id});
+ // На этом устройстве уже играет другой аккаунт: его профиль не трогаем, заводим новый.
+ const uid=cloud.session.uid;
+ if(me.cloud&&me.cloud.uid!==uid&&!db.profiles.some(p=>p.cloud?.uid===uid)){
+  let name='Игрок';for(let i=2;db.profiles.some(p=>p.name.toLowerCase()===name.toLowerCase());i++)name='Игрок '+i;
+  db.profiles.push(Game.player(name));selectPlayer(db.profiles.length-1);
+ }
+ await cloudCheck(true);
+}
 
 // Сохранение: профиль уходит в облако через 3 секунды после изменения.
 function cloudTouch(){
@@ -4681,7 +4715,7 @@ async function cloudCheck(first){
  if(own&&own!==me&&first)selectPlayer(db.profiles.indexOf(own));
  if(!s.data){
   // Стандартное имя меняем на имя из Telegram, иначе в общей таблице все будут «Игрок».
-  const name=s.profile.name;if(me.name==='Игрок'&&!db.profiles.some(p=>p.name.toLowerCase()===name.toLowerCase())){me.name=name;save()}
+  const name=s.profile.name;if(/^Игрок( \d+)?$/.test(me.name)&&!db.profiles.some(p=>p.name.toLowerCase()===name.toLowerCase())){me.name=name;save()}
   if(cloud.state!=='in'){me.cloud={uid:cloud.session.uid,rev:0,sum:''};save()}
   await cloudPush();
  }else if(cloud.state==='in'){
@@ -4695,7 +4729,13 @@ async function cloudCheck(first){
  cloudRating(s.profile);
  if(section==='arena'&&!fight&&!popup)paint();
 }
-async function cloudBoot(){if(!cloud.session)return;try{await cloudCheck(false)}catch{cloud.status=cloud.session?'error':''}cloudNote()}
+async function cloudBoot(){
+ if(mini&&ONLINE&&(!cloud.session||cloud.session.tg!==mini.id)){
+  try{await miniLogin();paint();if(!popup)toast('Аккаунт Telegram привязан. Прогресс хранится в облаке.')}
+  catch{cloud.status=cloud.session?'error':'';toast('Не получилось привязать аккаунт. Нажми на аватар, затем «Войти».')}
+  cloudNote();return;
+ }
+ if(!cloud.session)return;try{await cloudCheck(false)}catch{cloud.status=cloud.session?'error':''}cloudNote()}
 
 // Вход: игра просит код, бот присылает три числа, игрок выбирает то, что видит в игре.
 let login=null;
@@ -4704,6 +4744,11 @@ async function tgLogin(){
  if(login)login.stop=true;const my=login={stop:false};
  const head=part('tg','Вход через Telegram'),view=html=>{if(login===my&&popup==='login')$('loginBody').innerHTML=html};
  showDialog('login',head+'<div id="loginBody" role="status"><p>Готовим вход…</p></div>');
+ if(mini){
+  try{await miniLogin();if(popup==='login')closeDialog();paint();if(!popup)toast('Аккаунт Telegram привязан. Прогресс хранится в облаке.')}
+  catch(e){view('<p>'+(e.old?'Прошло слишком много времени. Закрой игру и открой её кнопкой в боте ещё раз.':'Не получилось связаться с сервером входа. Проверь интернет и попробуй ещё раз.')+'</p>'+(e.old?'':btn('tgLogin','Попробовать ещё раз','primary wide')))}
+  return;
+ }
  try{
   const s=await api('/functions/v1/telegram',{body:{action:'start'}});
   if(!/^https:\/\/t\.me\/\w+\?start=[\w-]+$/.test(s.link))throw new Error('link');
@@ -4733,7 +4778,7 @@ function cloudPanel(){
  if(cloud.state==='off')return '';
  const box=(title,text,action)=>`<div class="cloudBox">${icon('tg')}<div><b>${title}</b><span id="${cloud.state==='in'?'cloudState':'cloudInfo'}">${text}</span></div>${action}</div>`;
  if(cloud.state==='out')return box('Аккаунт Telegram','Прогресс откроется на любом устройстве',btn('tgLogin','Войти','secondary'));
- if(cloud.state==='in')return box('Вход выполнен',cloudText(),btn('tgLogout','Выйти','secondary'));
+ if(cloud.state==='in')return box('Вход выполнен',cloudText(),mini?'':btn('tgLogout','Выйти','secondary')); // внутри Telegram вход происходит сам
  const p=db.profiles.findIndex(p=>p.cloud?.uid===cloud.session.uid);
  return box('Этот профиль не в облаке',p<0?'Свяжи его со своим аккаунтом':'К аккаунту привязан «'+esc(db.profiles[p].name)+'»',p<0?btn('cloudLink','Связать','secondary'):btn('switch','Перейти','secondary',p));
 }
