@@ -3242,8 +3242,7 @@ function shop(){
 function rank(){
  const players=db.profiles.map((p,i)=>({...p,i})).sort((a,b)=>rankBy==='arena'?arenaState(b).rating-arenaState(a).rating:b[rankBy]-a[rankBy]).slice(0,10);
  return `<section class="wrap inner compact">${pageHead('trophy','Лидеры',`<div class="tabs">${btn('rank','По коинам',rankBy==='balance'?'selected':'','balance')}${btn('rank','По боксам',rankBy==='opens'?'selected':'','opens')}${btn('rank','По рейтингу',rankBy==='arena'?'selected':'','arena')}</div>`)}
- ${rankBy==='arena'&&cloud.session?(setTimeout(cloudRank),'<h2 class="rankHead">Онлайн</h2><ol class="players" id="onlineRank" aria-live="polite">'+info('Загружаем таблицу…')+'</ol><h2 class="rankHead">В этом браузере</h2>'):''}
- ${info('Топ-10 игроков в этом браузере')}
+ ${rankOnline()}
  <ol class="players">${players.map((p,i)=>`<li class="${idx===p.i?'mine':''}"><b class="position">${i+1}</b>${avatar(p.i)}<strong>${esc(p.name)}${idx===p.i?' <small>Ты</small>':''}</strong>${rankBy==='arena'?'<span class="coins">'+icon('trophy')+num(arenaState(p).rating)+'</span>':rankBy==='balance'?coins(p.balance):'<span class="coins">'+chestImg()+num(p.opens)+'</span>'}</li>`).join('')}</ol>
  ${btn('profile','Управление профилями')}</section>`;
 }
@@ -5127,13 +5126,20 @@ async function cloudReport(f,winner){
  }
  throw new Error('timeout');
 }
+// Таблица всех, кто вошёл через Telegram. Коины и боксы сервер берёт из сохранения.
+function rankOnline(){
+ if(cloud.session){setTimeout(cloudRank);return '<h2 class="rankHead">Все игроки</h2><ol class="players" id="onlineRank" aria-live="polite">'+info('Загружаем таблицу…')+'</ol><h2 class="rankHead">В этом браузере</h2>'}
+ return (cloud.state==='out'?`<div class="cloudBox">${icon('tg')}<div><b>Таблица всех игроков</b><span>Войди через Telegram, чтобы увидеть её и попасть в неё</span></div>${btn('tgLogin','Войти','secondary')}</div>`:'')+info('Топ-10 игроков в этом браузере');
+}
 async function cloudRank(){
- const box=$('onlineRank');if(!box)return;
+ const by=rankBy,f={balance:'coins',opens:'boxes'}[by]||'rating',here=()=>by===rankBy&&$('onlineRank');
+ if(!here())return;
  try{
-  const list=await api('/rest/v1/profiles?select=id,name,rating,wins&order=rating.desc,wins.desc&limit=10',{token:await token()});
-  if(!$('onlineRank'))return;
-  box.innerHTML=list.length?list.map((p,i)=>`<li class="${p.id===cloud.session?.uid?'mine':''}"><b class="position">${i+1}</b>${avatar(i)}<strong>${esc(p.name)}${p.id===cloud.session?.uid?' <small>Ты</small>':''}</strong><span class="coins">${icon('trophy')}${num(p.rating)}</span></li>`).join(''):info('Пока никто не сыграл.');
- }catch{if($('onlineRank'))box.innerHTML=info('Не удалось загрузить таблицу. Проверь связь и открой страницу ещё раз.')}
+  await cloudPush(); // свои последние боксы тоже должны попасть в таблицу
+  const list=await api(`/rest/v1/profiles?select=id,name,${f}${f==='rating'?'':`&${f}=gt.0`}&order=${f}.desc,wins.desc&limit=10`,{token:await token()}),box=here();
+  if(!box)return;
+  box.innerHTML=list.length?list.map((p,i)=>{const my=p.id===cloud.session?.uid;return `<li class="${my?'mine':''}"><b class="position">${i+1}</b>${avatar(my&&cloud.state==='in'?idx:i)}<strong>${esc(p.name)}${my?' <small>Ты</small>':''}</strong>${f==='coins'?coins(p.coins):`<span class="coins">${f==='boxes'?chestImg():icon('trophy')}${num(p[f])}</span>`}</li>`}).join(''):info('Пока здесь никого нет.');
+ }catch{const box=here();if(box)box.innerHTML=info('Не удалось загрузить таблицу. Проверь связь и открой страницу ещё раз.')}
 }
 function cloudAction(a){
  switch(a){
@@ -5147,10 +5153,13 @@ function cloudAction(a){
  return true;
 }
 // ---------- Что нового ----------
-// Окно открывается один раз после обновления. Для следующего выпуска поменять VERSION, RELEASE и список.
-// RELEASE растёт и при мелком дополнении: кто уже видел саму 1.5, увидит только late.
-const VERSION='1.5',RELEASE='1.5.1';
-const late=[['cap','Инна Юрьевна','Мифическая карта: легенда, учитель математики. В бою «Интеграл» бьёт сразу всех врагов рядом.']];
+// Окно открывается один раз после обновления. Для следующего выпуска поменять VERSION и news, а late очистить до одной строки.
+// Мелкое дополнение дописать в конец late: кто уже видел прошлое, увидит только новое.
+const VERSION='1.5';
+const late=[
+ ['1.5.1','cap','Инна Юрьевна','Мифическая карта: легенда, учитель математики. В бою «Интеграл» бьёт сразу всех врагов рядом.'],
+ ['1.5.2','trophy','Общая таблица лидеров','Теперь видно коины и боксы всех, кто вошёл через Telegram.']
+],RELEASE=late.at(-1)[0];
 const news=[
  ['cap','15 новых учителей','Теперь их 39. У каждого свой портрет, предмет и способность в бою.'],
  ['og','Редкость OG','Стоит между «Секретной» и «Глитчем». В ней две карты со своей рамкой и анимацией со школьным звонком.'],
@@ -5159,15 +5168,16 @@ const news=[
  ['potion','Удача ×2 на 10 минут','Новая цена: 10 000 шейк-коинов.'],
  ['cards','Карты наклоняются','Оборота больше нет. Веди по карте пальцем или мышкой, и она повернётся.'],
  ['spark','Анимация по шансу','В настройках можно задать шанс, с которого анимация играет всегда, даже если она выключена.'],
- ['swords','Бой','Учителя больше не застревают на мосту.']
+ ['swords','Бой','Учителя больше не застревают на мосту.'],
+ late[1].slice(1)
 ];
 const newsArt=k=>k==='og'?badges[7]:k==='snow'?wnFlake():icon(k);
 function showNews(){
- const list=db.news===VERSION?late:news;
+ const seen=db.news===RELEASE?-1:[VERSION,...late.map(x=>x[0])].indexOf(db.news),list=seen<0?news:late.slice(seen).map(x=>x.slice(1));
  if(db.news!==RELEASE){db.news=RELEASE;save()}
- showDialog('news',`${part('',list===late?'Новый учитель':'Обновление '+VERSION)}
+ showDialog('news',`${part('',list===news?'Обновление '+VERSION:'Что нового')}
  <ul class="newsList">${list.map(([k,title,text])=>`<li><span class="newsArt">${newsArt(k)}</span><div><b>${title}</b><p>${text}</p></div></li>`).join('')}</ul>
- ${btn('close','Играть','primary wide')}${btn('rw-settings',line('rwGear')+' Настроить анимации','textButton')}`,list===late?'':'newsWindow');
+ ${btn('close','Играть','primary wide')}${btn('rw-settings',line('rwGear')+' Настроить анимации','textButton')}`,list===news?'newsWindow':'');
 }
 // Ждём, пока игра сверится с облаком и освободится: окно не должно закрыть собой вход, бой или выпадение.
 function newsTry(){
