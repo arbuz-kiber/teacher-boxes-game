@@ -637,6 +637,9 @@ a.primary,a.secondary{display:flex;align-items:center;justify-content:center;gap
 @keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-9px)}}
 #searchTime{font:700 20px/1 var(--pixel);color:var(--amber)}
 .rankHead{margin-top:28px;font-size:24px}
+.rankFace{position:relative;flex:none;width:48px;height:48px;overflow:hidden;box-shadow:0 0 0 3px var(--t)}.rankFace .painting{top:0;left:0;width:100%;height:100%}
+.rankCard{display:block;margin-top:5px;font-size:14px;font-weight:500;color:color-mix(in srgb,var(--t) 78%,#fff)}
+@media(max-width:700px){.rankTabs{display:grid;grid-template-columns:1fr 1fr}.players li:has(.rankFace){display:grid;grid-template-columns:20px 48px minmax(0,1fr);gap:6px 14px;align-items:center}.players li:has(.rankFace)>:is(.position,.rankFace){grid-row:1/3}.players li:has(.rankFace)>.coins{grid-column:3;font-size:18px}.players li:has(.rankFace) small{display:inline;margin-left:7px}}
 .cloudBox{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:2px solid var(--board3);margin:-10px 0 18px}.cloudBox>.icon{width:30px}.cloudBox div{flex:1;min-width:0}.cloudBox b,.cloudBox div span{display:block}.cloudBox div span{font-size:13px;color:var(--muted)}.cloudBox .secondary{min-height:40px;padding:6px 13px}
 .loginNumber{font:700 60px/1 var(--pixel)!important;text-align:center;color:var(--amber)!important;margin:20px 0!important}
 .pickSave{display:grid;gap:14px;margin:18px 3px}.pickSave .pick{display:block;padding:12px 15px;text-align:left}.pickSave strong{display:block;font:700 20px/1.2 var(--pixel)}.pickSave span{font-size:14px;color:var(--muted)}
@@ -3159,13 +3162,17 @@ const oneIn=c=>1/(Game.odds(1)[c.id]*(c.mutation?Game.mutations[c.mutation].ppm/
 const oneInText=n=>!Number.isFinite(n)?'не выпадет':'1 из '+(n<1e7?num(Math.max(1,n<10?Math.round(n*10)/10:Math.round(n))):n.toLocaleString('ru-RU',{notation:'compact',maximumFractionDigits:1}));
 // На карте мало места: 18 725 превращается в 19к.
 const shortOdds=n=>{if(n<1e4)return oneInText(n);if(n<9.995e5)return '1 из '+Math.round(n/1e3)+'к';for(const [k,w] of [[1e12,'трлн'],[1e9,'млрд'],[1e6,'млн']])if(n>=k*.9995)return '1 из '+(n/k).toLocaleString('ru-RU',{maximumFractionDigits:n/k<100?1:0})+' '+w};
+function painting(n){
+ const sheet=Math.min(2,Math.floor(n/12)),i=n-sheet*12;
+ return `<span class="painting sheet${sheet}" style="background-position:${(i%4)*100/3}% ${Math.floor(i/4)*(sheet<2?50:100/3)}%"></span>`;
+}
 function cardArt(c){
- const n=Math.floor(c.id/3),sheet=Math.min(2,Math.floor(n/12)),i=n-sheet*12,x=(i%4)*100/3,y=Math.floor(i/4)*(sheet<2?50:100/3);
+ const n=Math.floor(c.id/3);
  const m=Game.mutations[c.mutation||0];
  const tags=(c.v?`<span class="v${c.v}">${variants[c.v]}</span>`:'')+(m.id?`<span>${m.name}</span>`:'');
  const odd=shortOdds(oneIn(c)),sub=subjectOf(c.id);
  return `<span class="collectible edition${c.v} tier${c.r} mut${m.id}" style="--t:${tints[c.r]};--mut:${m.color};--sub:${sub.color}">
-   <span class="painting sheet${sheet}" style="background-position:${x}% ${y}%"></span>
+   ${painting(n)}
    <span class="portraitShade"></span>${mutationArt(m.id)}
    ${frameArt('cf'+c.r,...(m.id===8?[]:['cfsnow']))}
    <span class="crest">${badges[c.r]}</span>
@@ -3239,12 +3246,49 @@ function shop(){
  ${info('Удача чаще даёт редкие карты и ценные мутации: ×10 сильнее ×5, а ×5 сильнее ×2. С ×5 и ×10 карта будет минимум редкой. Бусты удачи не складываются, работает самый сильный.')}
  </section>`;
 }
+// ---------- Лидеры ----------
+// Вкладка: название, столбец в базе, значение у местного профиля.
+const boards={
+ balance:['По коинам','coins',p=>p.balance],
+ opens:['По боксам','boxes',p=>p.opens],
+ best:['Лучшая карта','odds',p=>bestCard(p)[1]],
+ arena:['По рейтингу','rating',p=>arenaState(p).rating]
+};
+// Самая редкая карта игрока по числу «1 из …» с самой карты: учитель, версия и мутация вместе, без бустов.
+let cardOdds;
+function bestCard(p){
+ cardOdds??=Array.from({length:Game.size},(_,s)=>oneIn(Game.copy(s)));
+ let best=-1;p.inv.forEach((n,s)=>{if(n>0&&(best<0||cardOdds[s]>cardOdds[best]))best=s});
+ return [best,cardOdds[best]||0];
+}
+function rankRow(place,p,by,value,slot){
+ const c=by==='best'&&slot>=0&&slot<Game.size?Game.copy(slot):null;
+ const face=c?`<span class="rankFace mut${c.mutation}" style="--t:${tints[c.r]}">${painting(Math.floor(c.id/3))}</span>`:avatar(p.face);
+ const card=c?`<span class="rankCard" style="--t:${tints[c.r]}">${[c.name,c.v?variants[c.v]:'',c.mutation?Game.mutations[c.mutation].name:''].filter(Boolean).join(' · ')}</span>`:'';
+ const score=by==='balance'?coins(value):`<span class="coins">${by==='best'?oneInText(c?oneIn(c):value):(by==='opens'?chestImg():icon('trophy'))+num(value)}</span>`;
+ return `<li class="${p.my?'mine':''}"><b class="position">${place}</b>${face}<strong>${esc(p.name)}${p.my?' <small>Ты</small>':''}${card}</strong>${score}</li>`;
+}
 function rank(){
- const players=db.profiles.map((p,i)=>({...p,i})).sort((a,b)=>rankBy==='arena'?arenaState(b).rating-arenaState(a).rating:b[rankBy]-a[rankBy]).slice(0,10);
- return `<section class="wrap inner compact">${pageHead('trophy','Лидеры',`<div class="tabs">${btn('rank','По коинам',rankBy==='balance'?'selected':'','balance')}${btn('rank','По боксам',rankBy==='opens'?'selected':'','opens')}${btn('rank','По рейтингу',rankBy==='arena'?'selected':'','arena')}</div>`)}
+ const by=rankBy,value=boards[by][2],players=db.profiles.map((p,i)=>({p,i,v:value(p)})).filter(x=>by!=='best'||x.v).sort((a,b)=>b.v-a.v).slice(0,10);
+ return `<section class="wrap inner compact">${pageHead('trophy','Лидеры',`<div class="tabs rankTabs">${Object.entries(boards).map(([k,[title]])=>btn('rank',title,k===by?'selected':'',k)).join('')}</div>`)}
  ${rankOnline()}
- <ol class="players">${players.map((p,i)=>`<li class="${idx===p.i?'mine':''}"><b class="position">${i+1}</b>${avatar(p.i)}<strong>${esc(p.name)}${idx===p.i?' <small>Ты</small>':''}</strong>${rankBy==='arena'?'<span class="coins">'+icon('trophy')+num(arenaState(p).rating)+'</span>':rankBy==='balance'?coins(p.balance):'<span class="coins">'+chestImg()+num(p.opens)+'</span>'}</li>`).join('')}</ol>
+ <ol class="players">${players.map(({p,i,v},n)=>rankRow(n+1,{name:p.name,my:i===idx,face:i},by,v,by==='best'?bestCard(p)[0]:-1)).join('')||info('Открой первый бокс, и карта появится здесь.')}</ol>
  ${btn('profile','Управление профилями')}</section>`;
+}
+// Таблица всех, кто вошёл через Telegram. Коины, боксы и лучшую карту сервер берёт из сохранения.
+function rankOnline(){
+ if(cloud.session){setTimeout(cloudRank);return '<h2 class="rankHead">Все игроки</h2><ol class="players" id="onlineRank" aria-live="polite">'+info('Загружаем таблицу…')+'</ol><h2 class="rankHead">В этом браузере</h2>'}
+ return (cloud.state==='out'?`<div class="cloudBox">${icon('tg')}<div><b>Таблица всех игроков</b><span>Войди через Telegram, чтобы увидеть её и попасть в неё</span></div>${btn('tgLogin','Войти','secondary')}</div>`:'')+info('Топ-10 игроков в этом браузере');
+}
+async function cloudRank(){
+ const by=rankBy,f=boards[by][1],here=()=>by===rankBy&&$('onlineRank');
+ if(!here())return;
+ try{
+  await cloudPush(); // свои последние боксы тоже должны попасть в таблицу
+  const list=await api(`/rest/v1/profiles?select=id,name,${f}${by==='best'?',best':''}${by==='arena'?'':`&${f}=gt.0`}&order=${f}.desc,wins.desc&limit=10`,{token:await token()}),box=here();
+  if(!box)return;
+  box.innerHTML=list.map((p,i)=>{const my=p.id===cloud.session?.uid;return rankRow(i+1,{name:p.name,my,face:my&&cloud.state==='in'?idx:i},by,p[f],p.best??-1)}).join('')||info('Пока здесь никого нет.');
+ }catch{const box=here();if(box)box.innerHTML=info('Не удалось загрузить таблицу. Проверь связь и открой страницу ещё раз.')}
 }
 function profile(){
  showDialog('profile',`${part('','Профиль')}
@@ -5126,21 +5170,6 @@ async function cloudReport(f,winner){
  }
  throw new Error('timeout');
 }
-// Таблица всех, кто вошёл через Telegram. Коины и боксы сервер берёт из сохранения.
-function rankOnline(){
- if(cloud.session){setTimeout(cloudRank);return '<h2 class="rankHead">Все игроки</h2><ol class="players" id="onlineRank" aria-live="polite">'+info('Загружаем таблицу…')+'</ol><h2 class="rankHead">В этом браузере</h2>'}
- return (cloud.state==='out'?`<div class="cloudBox">${icon('tg')}<div><b>Таблица всех игроков</b><span>Войди через Telegram, чтобы увидеть её и попасть в неё</span></div>${btn('tgLogin','Войти','secondary')}</div>`:'')+info('Топ-10 игроков в этом браузере');
-}
-async function cloudRank(){
- const by=rankBy,f={balance:'coins',opens:'boxes'}[by]||'rating',here=()=>by===rankBy&&$('onlineRank');
- if(!here())return;
- try{
-  await cloudPush(); // свои последние боксы тоже должны попасть в таблицу
-  const list=await api(`/rest/v1/profiles?select=id,name,${f}${f==='rating'?'':`&${f}=gt.0`}&order=${f}.desc,wins.desc&limit=10`,{token:await token()}),box=here();
-  if(!box)return;
-  box.innerHTML=list.length?list.map((p,i)=>{const my=p.id===cloud.session?.uid;return `<li class="${my?'mine':''}"><b class="position">${i+1}</b>${avatar(my&&cloud.state==='in'?idx:i)}<strong>${esc(p.name)}${my?' <small>Ты</small>':''}</strong>${f==='coins'?coins(p.coins):`<span class="coins">${f==='boxes'?chestImg():icon('trophy')}${num(p[f])}</span>`}</li>`}).join(''):info('Пока здесь никого нет.');
- }catch{const box=here();if(box)box.innerHTML=info('Не удалось загрузить таблицу. Проверь связь и открой страницу ещё раз.')}
-}
 function cloudAction(a){
  switch(a){
  case 'tgLogin':tgLogin();break;
@@ -5158,7 +5187,8 @@ function cloudAction(a){
 const VERSION='1.5';
 const late=[
  ['1.5.1','cap','Инна Юрьевна','Мифическая карта: легенда, учитель математики. В бою «Интеграл» бьёт сразу всех врагов рядом.'],
- ['1.5.2','trophy','Общая таблица лидеров','Теперь видно коины и боксы всех, кто вошёл через Telegram.']
+ ['1.5.2','trophy','Общая таблица лидеров','Теперь видно коины и боксы всех, кто вошёл через Telegram.'],
+ ['1.5.3','spark','Таблица «Лучшая карта»','Кто выбил самую редкую карту по шансу. Мутация тоже считается.']
 ],RELEASE=late.at(-1)[0];
 const news=[
  ['cap','15 новых учителей','Теперь их 39. У каждого свой портрет, предмет и способность в бою.'],
@@ -5169,7 +5199,7 @@ const news=[
  ['cards','Карты наклоняются','Оборота больше нет. Веди по карте пальцем или мышкой, и она повернётся.'],
  ['spark','Анимация по шансу','В настройках можно задать шанс, с которого анимация играет всегда, даже если она выключена.'],
  ['swords','Бой','Учителя больше не застревают на мосту.'],
- late[1].slice(1)
+ ['trophy','Общие таблицы лидеров','Коины, боксы и самая редкая по шансу карта у всех, кто вошёл через Telegram.']
 ];
 const newsArt=k=>k==='og'?badges[7]:k==='snow'?wnFlake():icon(k);
 function showNews(){
