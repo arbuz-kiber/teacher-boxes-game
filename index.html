@@ -1221,7 +1221,7 @@ dialog.yearWindow{width:100vw;height:100dvh;max-width:none;max-height:none;paddi
 @media(max-width:760px){
  :root{--dock:68px}header{z-index:auto}
  body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
- .brand>span:last-child{display:none}.account,#extras{gap:9px}#profile>:not(.avatar){display:none}.chipFlake{display:none}.chip,#wallet{min-height:38px;font-size:clamp(15px,4.9vw,20px);padding-inline:7px;gap:5px;white-space:nowrap}.chip .icon,#wallet .icon{width:20px}.top{gap:8px}
+ .brand>span:last-child{display:none}.account,#extras{gap:9px}#profile>:not(.frame){display:none}.chipFlake{display:none}.chip,#wallet{min-height:38px;font-size:clamp(15px,4.9vw,20px);padding-inline:7px;gap:5px;white-space:nowrap}.chip .icon,#wallet .icon{width:20px}.top{gap:8px}
  #dock{grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;padding-inline:2px}#dock .extra{display:none}#dock button{font-size:clamp(11px,3.4vw,16px);gap:3px;padding:6px 0 4px}#dock .dockArt{height:32px}#dock .dockArt .icon{width:28px}
  #dock .dockMain{margin:-16px 4px 5px;font-size:17px;padding-top:7px}#dock .dockMain .dockArt{height:40px}#dock .dockMain .dockArt img{height:44px}#dock .pip{left:calc(50% + 8px);top:2px;min-width:18px;height:18px;font-size:15px;padding:0 4px}
  .lobby{height:max(590px,calc(100dvh - 60px - var(--dock)))}
@@ -1251,7 +1251,7 @@ dialog.yearWindow{width:100vw;height:100dvh;max-width:none;max-height:none;paddi
 }
 @media(max-width:1000px) and (min-width:761px){#dock button{flex-direction:column;gap:2px;font-size:14px}}
 @media(max-width:1180px) and (min-width:761px){.ev b{font-size:12.5px}}
-@media(max-width:1000px) and (min-width:761px){.clockPlate{left:20px;transform:none}.bossPlate{right:20px}.evs{top:56%}}
+@media(max-width:1100px) and (min-width:761px){.clockPlate{left:20px;transform:none}.bossPlate{right:20px}.evs{top:56%}}
 @media(max-width:360px){.brand{display:none}.account{width:100%;justify-content:space-between}.lobby .boxName h1{font-size:20px}.boxName{width:56vw}.boxName p{font-size:11.5px}.boxPick{gap:7px}.ev{width:54px}.ev b{font-size:9.5px}.nyTabs{gap:7px}.nyTabs button{font-size:10px}.golemText .wn-btn{padding-inline:14px}}
 @media(max-width:760px) and (max-height:640px){.lobby{height:max(500px,calc(100dvh - 60px - var(--dock)))}.clockPlate{top:86px;padding:4px 10px 5px}.clockPlate small{display:none}.boxName{top:128px}.evs{top:114px;gap:7px}.ev{min-height:45px;padding:3px 1px}.ev small{display:none}#boost.ev{min-height:46px;padding:3px 1px}.ev .evArt{height:22px}.ev .evArt .icon{width:22px}.lobby .treasure{width:min(47vw,200px)}.lobby .openArea{top:calc(60cqh + 16px);gap:11px}}
 @media(max-width:360px){.toyBtns{grid-template-columns:minmax(0,1fr)}}
@@ -1259,6 +1259,54 @@ dialog.yearWindow{width:100vw;height:100dvh;max-width:none;max-height:none;paddi
 .jobs .wn-progress b,.jobs .wn-progress span,.wishNow .wn-progress span{white-space:nowrap}
 #toast{bottom:calc(var(--dock) + 30px + env(safe-area-inset-bottom))}
 .postUnknown{display:grid;place-items:center;background:#0f2f3b}.postUnknown>*{width:58%;height:auto}.rankFace .postUnknown>*{width:70%}
+
+/* ---------- 2.1: прилавки ---------- */
+.storeTabs{margin-top:-6px}
+.gdHead{display:flex;align-items:baseline;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;margin:38px 3px 18px}.gdHead h2 i{font:700 18px/1 var(--pixel);color:var(--muted);margin-left:12px}.gdHead .wn-sub{margin:0;max-width:60ch}.gdHead .wn-sub .line{display:inline-block;vertical-align:-4px}.gdHead .wn-sub b{color:#fff}
+.gdList,.gdRack,.gdUps{list-style:none;margin:0 3px;padding:0;display:grid;gap:18px}.gdList{grid-template-columns:repeat(2,minmax(0,1fr))}.gdList li{display:grid}
+.gdRow{--e:var(--slate);width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;justify-content:stretch;text-align:left;background:var(--board);padding:0 14px 0 0;min-height:84px;box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e)}
+.gdArt{display:grid;place-items:center;align-self:stretch;background:#12123a;box-shadow:inset -3px 0 0 var(--k)}.gdArt .icon{width:46px}.gdArt .icon img{width:100%}.k-aim{--k:#c58bff}.k-run{--k:#5fe39a}.k-now{--k:#ffb14a}
+.gdText{min-width:0;display:block;padding:10px 0}.gdText b{display:block;font:700 20px/1.1 var(--pixel);color:#fff}.gdText>span{display:block;font-size:14px;line-height:1.35;color:#c5c8ee;margin-top:4px;text-wrap:pretty}.gdText small{display:block;color:var(--ok);font-weight:650;margin-top:4px}
+.gdCost{justify-self:end;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:92px;min-height:40px;padding:5px 11px;font:700 19px/1 var(--pixel);white-space:nowrap;background:#2b5cb8;color:#fff;box-shadow:inset 0 3px 0 #7fb1f5,inset 0 -3px 0 #1c3d86}.gdCost .coins,.gdCost .wn-price{color:inherit;font:inherit;display:inline-flex;align-items:center;gap:6px}.gdCost .icon{width:19px}.gdCost .wn-flake{width:17px;height:17px}
+.gdCost.poor,.wn-btn.poor{background:#2c2d64;color:#b4b7e4;box-shadow:inset 0 3px 0 #383a7a,inset 0 -3px 0 #232451}.wn-btn.poor{--hi:#383a7a;--lo:#232451;box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e),inset 0 3px 0 #383a7a,inset 0 -3px 0 #232451;--e:#120d2c}.gdCost.sale{background:var(--amber);color:var(--plum);box-shadow:inset 0 3px 0 var(--amber-hi),inset 0 -3px 0 var(--amber-lo)}.gdCost.none{background:none;box-shadow:none;color:var(--muted)}.gdCost.take{background:#2f6b54;box-shadow:inset 0 3px 0 #5fae8c,inset 0 -3px 0 #1d4536;min-width:58px}
+.gdRow.gone .gdArt .icon,.gdRow.gone .gdText{opacity:.55}
+.gdDeal{--e:var(--amber);--k:var(--amber);width:calc(100% - 6px);margin:0 3px;display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:22px;align-items:center;justify-content:stretch;text-align:left;background:#3a1f55;padding:0 22px 0 0;min-height:124px;box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e)}.gdDeal .gdArt{background:#241344}.gdDeal .gdArt .icon{width:72px}.gdDeal .gdText small{color:var(--amber-hi);margin:0 0 5px;font-size:14px}.gdDeal .gdText b{font-size:27px}.gdDeal .gdText>span{font-size:16px}.gdDealCost{display:grid;justify-items:center;gap:8px}.gdDealCost s{display:inline-flex;color:#c9a9d8;font:700 18px/1 var(--pixel)}.gdDealCost s :is(.coins,.wn-price){color:inherit;font:inherit;text-decoration:line-through}.gdDealCost s .icon,.gdDealCost s .wn-flake{width:15px;height:15px}.gdDealCost small{color:#c9b6e8}.gdDeal .gdCost.sale{min-height:50px;font-size:24px;padding:6px 18px}.gdDeal.gone{--e:var(--slate);background:var(--board)}
+.gdNow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 3px 24px}.gdNow>b{font:700 18px/1 var(--pixel);margin-right:4px}.gdNow>:not(b){display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:5px 12px 5px 8px;background:#1f4a45;color:#eafff6;font-weight:600;font-size:14px;box-shadow:inset 0 -3px 0 #3f8f78}.gdNow .icon{width:24px}
+.store .shopGrid{margin-bottom:0}
+.gdUps li{--e:var(--slate);--k:#ffc845;display:grid;grid-template-columns:84px minmax(0,1fr) 220px 150px;gap:20px;align-items:center;background:var(--board);padding-right:18px;min-height:98px;box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e)}.gdUps .gdArt .icon{width:52px}.gdUps .full{--e:var(--amber)}.gdUps .primary{width:100%}
+.gdPips{display:flex!important;gap:6px;margin-top:9px!important}.gdPips i{width:26px;height:10px;background:#12123a;box-shadow:inset 0 0 0 2px #3d4188}.gdPips i.on{background:var(--amber);box-shadow:inset 0 3px 0 var(--amber-hi),inset 0 -2px 0 var(--amber-lo)}
+.gdStep{display:flex;align-items:center;justify-content:center;gap:10px;font:700 19px/1.1 var(--pixel);color:#c5c8ee;text-align:center}.gdStep .next{color:var(--ok)}.gdStep .line{color:var(--muted)}
+.gdRack{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:20px}.gdTile{--e:var(--slate);display:flex;flex-direction:column;background:var(--board);box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e);text-align:center}.gdTile.on{--e:var(--ok)}.gdTile>b{font:700 18px/1.1 var(--pixel);padding:11px 8px 10px;flex:1;display:grid;place-items:center}.gdTile .wn-btn{margin:0 13px 13px;min-height:42px;font-size:18px}.gdTile .wn-price{font:inherit}.gdTile .coins{color:inherit;font:inherit}
+.gdPic{position:relative;display:grid;place-items:center;height:104px;background:#12123a;overflow:hidden}.gdPic>img{max-width:86%;max-height:86px;image-rendering:pixelated}.p-paint .gdPic>img,.gdPic.p-paint>img{image-rendering:auto;height:84px}.gdPic img.wait{opacity:.25}.p-sky .gdPic>img,.gdPic.p-sky>img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}.p-deco .gdPic,.gdPic.p-deco{background:linear-gradient(#23236f 0 62%,#c3d5f7 62% 66%,#93abe2 66%)}.p-deco .gdPic>img,.gdPic.p-deco>img{transform:scale(1);min-height:56px;object-fit:contain;width:86%;height:84px}
+.gdFling{position:absolute;inset:0}.gdFling svg{position:absolute;width:21px}.gdFling svg:nth-child(1){left:20%;top:22%;width:27px}.gdFling svg:nth-child(2){left:58%;top:14%}.gdFling svg:nth-child(3){left:42%;top:42%;width:33px}.gdFling svg:nth-child(4){left:14%;top:62%}.gdFling svg:nth-child(5){left:70%;top:56%;width:27px}.gdFling.sky{background:linear-gradient(#141650,#3b3590)}
+.gdYard{position:relative;margin:0 3px 26px;box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e);--e:#8fc2ff}.gdYard canvas{display:block;width:100%;height:340px;image-rendering:pixelated}.gdYardBar{position:absolute;inset:18px 18px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}.gdYardBar h1{background:#17183ee6;padding:13px 20px}.gdYardBar .wn-wallet{position:static;background:#17183ee6}.gdYard>p{position:absolute;left:18px;bottom:16px;background:#17183ee6;padding:9px 14px;font-size:15px}
+.gdWindow{width:min(470px,100% - 30px)}.gdSee{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:12px}.gdSee>.gdArt{box-shadow:none;justify-self:center;align-self:center;background:none;margin-top:6px}.gdSee>.gdArt .icon{width:92px}.gdSee h2{display:block;padding:0 36px;margin:0}.gdSee>p{color:#d5d8f5;margin:0}.gdSee>.gdPic{width:190px;height:150px;align-self:center;box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e);--e:var(--slate);margin:14px 0 6px}.gdSee>.gdPic.p-paint>img{height:128px;max-height:none}.gdSee>.gdPic .frame{transform:scale(1.7)}
+.gdFacts{display:grid;gap:0;margin:0;text-align:left}.gdFacts div{display:flex;justify-content:space-between;gap:16px;padding:9px 2px;border-bottom:2px solid var(--board3)}.gdFacts dt{color:var(--muted)}.gdFacts dd{font-weight:650;text-align:right}.gdSee .gdNote{color:var(--amber-hi);font-weight:600;font-size:15px}.gdSee .orbOdds{margin:0}.gdSee .primary,.gdSee .secondary{margin-top:4px}.gdSee .primary :is(.wn-price,.coins){color:inherit;font:inherit}.gdFound{color:var(--ok)!important;font:700 20px/1 var(--pixel);margin-top:8px}
+.gdSubj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 3px}.gdSubj button{--e:var(--slate);flex-direction:column;gap:5px;min-height:66px;padding:7px 3px;background:var(--board2);box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e);font-size:12px;font-weight:600;line-height:1.1}.gdSubj .icon{width:28px}.gdSubj .selected{--e:var(--amber);background:#4a2458}
+/* Вещи в деле на главной */
+.fxRow{position:absolute;z-index:3;right:calc(100% - 8px);top:18%;display:grid;grid-template-columns:repeat(2,44px);gap:10px;justify-content:end;direction:rtl}.fxRow button{--e:#120d2c;position:relative;width:44px;height:44px;background:#1b1c4ce6;box-shadow:0 calc(var(--u)*-1) 0 var(--e),0 var(--u) 0 var(--e),calc(var(--u)*-1) 0 0 var(--e),var(--u) 0 0 var(--e)}.fxRow .icon{width:32px}.fxRow b{position:absolute;right:-5px;bottom:-6px;min-width:20px;padding:2px 4px;font:700 15px/1 var(--pixel);background:#2f6b54;color:#fff}.fxRow .hot{--e:var(--amber);background:#4a2458}.fxRow .hold{opacity:.7}.fxRow .fxMore{font:700 17px/1 var(--pixel);color:var(--amber-hi);direction:ltr}
+/* Рамки аватара */
+.frame{display:inline-grid;position:relative;flex:none}.frame .avatar{box-shadow:none}
+.frame[data-frame]{margin:0 4px}.frame[data-frame]::before{content:"";position:absolute;inset:-6px;background:var(--fr);box-shadow:0 0 0 2px #120d2c;z-index:0}.frame[data-frame] .avatar{position:relative;z-index:1;box-shadow:inset 0 0 0 2px #120d2c}
+[data-frame=fWood]{--fr:repeating-linear-gradient(0deg,#a8683a 0 4px,#8a4f2a 4px 6px,#c98a50 6px 8px)}[data-frame=fChalk]{--fr:repeating-linear-gradient(45deg,#2f6b4c 0 5px,#e8fff0 5px 7px,#2f6b4c 7px 11px)}[data-frame=fSilver]{--fr:linear-gradient(135deg,#8d97b8,#f4f7ff 30%,#8d97b8 55%,#dfe6fa 80%,#7a84a6)}[data-frame=fGold]{--fr:linear-gradient(135deg,#a85f16,#ffe27a 30%,#d8902a 55%,#fff3b0 78%,#b0681c)}
+[data-frame=fIce]{--fr:repeating-linear-gradient(120deg,#d8f8ff 0 5px,#7fd8ff 5px 9px,#ffffff 9px 11px,#4aa0e0 11px 14px)}[data-frame=fNeon]{--fr:linear-gradient(90deg,#2affff,#ff4af0)}[data-frame=fNeon]::before{animation:frNeon 1.6s steps(2) infinite}[data-frame=fFire]{--fr:linear-gradient(0deg,#d8391c,#ff8a2a 40%,#ffd75e 75%,#fff6cf)}[data-frame=fFire]::before{animation:frFire .5s steps(2) infinite}[data-frame=fRain]{--fr:conic-gradient(#ff5a6e,#ffb14a,#fff07a,#6fe39a,#6fc8ff,#b08cff,#ff5a6e)}[data-frame=fRain]::before{animation:frRain 3s steps(12) infinite}
+@keyframes frNeon{50%{filter:hue-rotate(70deg) brightness(1.2)}}@keyframes frFire{50%{filter:brightness(1.18) hue-rotate(-8deg)}}@keyframes frRain{to{filter:hue-rotate(360deg)}}
+body[data-wn-skin=palace] #profile .avatar{background:#3f8fc8;filter:none}body[data-wn-skin=lilac] #profile .avatar{background:#8a45b8;filter:none}body[data-wn-skin=ruby] #profile .avatar{background:#a8304a;filter:none}body[data-wn-skin=forest] #profile .avatar{background:#2b7a4a;filter:none}body[data-wn-skin=neon] #profile .avatar{background:#7a1a9a;filter:none}
+.nyTabs:not(.storeTabs){grid-template-columns:repeat(6,minmax(0,1fr))}.nyTabs:not(.storeTabs) button{font-size:18px;gap:8px}
+@media(hover:hover){.gdRow:hover{background:var(--board2)}.gdRow:hover .gdText b{color:var(--amber-hi)}.gdDeal:hover{background:#472768}.fxRow button:hover{background:#33357c}}
+@media(max-width:1180px){.gdUps li{grid-template-columns:72px minmax(0,1fr) 170px 128px;gap:14px}}
+@media(max-width:1100px){.fxRow{grid-template-columns:repeat(2,36px);gap:9px;right:calc(100% - 14px)}.fxRow button{width:36px;height:36px}.fxRow .icon{width:26px}}
+@media(max-width:900px){.gdList{grid-template-columns:minmax(0,1fr)}.gdUps li{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"a t b" "a s b";gap:0 14px;padding:0 12px 12px 0}.gdUps .gdArt{grid-area:a;margin-bottom:-12px}.gdUps .gdText{grid-area:t}.gdStep{grid-area:s;justify-content:flex-start;font-size:17px;text-align:left;white-space:nowrap}.gdUps .primary{grid-area:b;min-width:128px;min-height:42px;padding:7px 8px;font-size:18px}}
+@media(max-width:700px){
+ .nyTabs:not(.storeTabs){grid-template-columns:repeat(3,minmax(0,1fr))}.nyTabs:not(.storeTabs) button{font-size:12px;min-height:54px;gap:4px}.storeTabs button{font-size:11px;gap:4px}
+ .gdHead{margin:30px 3px 15px}.gdRow{grid-template-columns:58px minmax(0,1fr) auto;gap:12px;padding-right:9px;min-height:78px}.gdArt .icon{width:40px}.gdText b{font-size:18px}.gdText>span{font-size:13px;line-height:1.3}.gdCost{min-width:74px;font-size:17px;padding:5px 8px;gap:5px}.gdCost .icon{width:17px}.gdList{gap:15px}
+ .gdDeal{grid-template-columns:78px minmax(0,1fr);gap:0 14px;padding:0 12px 14px 0}.gdDeal .gdArt{grid-row:1/3;margin-bottom:-14px}.gdDeal .gdArt .icon{width:54px}.gdDeal .gdText b{font-size:22px}.gdDeal .gdText>span{font-size:14px}.gdDealCost{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}.gdDeal .gdCost.sale{min-height:42px;font-size:20px;padding:5px 12px}.gdDealCost s{font-size:16px}
+ .gdUps li{grid-template-areas:"a t t" "a s s" "a b b"}.gdUps .primary{margin-top:11px;width:100%}
+ .gdRack{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.gdYard canvas{height:300px}.gdYardBar{inset:12px 12px auto}.gdYardBar h1{font-size:21px;padding:10px 12px}.gdYard .wn-wallet{padding:7px 10px;font-size:18px}.gdYard .wn-wallet .wn-price{font-size:22px}.gdYard>p{left:12px;right:12px;bottom:12px;font-size:14px}.gdNow>b{width:100%}
+}
+@media(max-width:760px){.fxRow{right:auto;left:50%;top:-20px;transform:translateX(-50%);display:flex;direction:ltr;gap:9px}.fxRow button{width:34px;height:34px}.fxRow .icon{width:24px}.fxRow b{font-size:13px;min-width:16px;padding:1px 3px}}
+@media(max-width:760px) and (max-height:740px){.lobby:has(.fxRow) .boxName p{display:none}}
+@media(prefers-reduced-motion:reduce){.frame::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1606,7 +1654,7 @@ const Game = (() => {
     if (p.captcha) return {captcha: true};
     const now = Date.now();
     if (!rule.free) {
-      const wait = p.last + 3000 - now;
+      const wait = p.last + (rule.wait || 3000) - now;
       if (wait > 0) return {wait};
       p.last = now;
     }
@@ -1620,13 +1668,13 @@ const Game = (() => {
     const coins = boosts.coins * (rule.coins || 1);
     p.next = 1;
     const sure = (p.bell | 0) >= BELL - 1, wished = Number.isInteger(rule.only) && rule.only >= 0;
-    const fit = wished ? c => Math.floor(c.id / 3) === rule.only && (!rule.gilt || c.v > 0) : rule.gilt ? c => c.v > 0 : null;
+    const fit = wished ? c => Math.floor(c.id / 3) === rule.only && (!rule.gilt || c.v > 0) : rule.gilt ? c => c.v > 0 : rule.fit || null;
     const chances = odds(luck, wished ? 0 : Math.max(sure ? 4 : 0, rule.floor || 0), fit);
     let roll = Math.random();
     let id = 0;
     while (id < cards.length - 1 && roll >= chances[id]) roll -= chances[id++];
     while (!chances[id] && id) id--;
-    p.bell = cards[id].r >= 4 ? 0 : Math.min(BELL - 1, (p.bell | 0) + 1);
+    p.bell = cards[id].r >= 4 ? rule.bell || 0 : Math.min(BELL - 1, (p.bell | 0) + 1);
     const baseReward = randomInt(cards[id].min, cards[id].max) * coins;
     const mutation = rule.mut ? sureMutation(rule.mut, luck) : drawMutation(p, id, originals, luck);
     const index = slot(id, mutation);
@@ -1637,26 +1685,26 @@ const Game = (() => {
     return {id, reward, luck, coins, fresh, mutation, slot: index, sure: sure && !wished};
   }
 
-  function buy(p, store, id) {
+  function buy(p, store, id, price = items[id]?.price) {
     const item = items[id];
     if (!item || item.id !== id) return 'Товар не найден';
     if (store.until <= Date.now()) return 'Обнови ассортимент магазина';
     if (!(store.counts[id] > 0)) return 'Буст закончился';
-    if (p.balance < item.price) return 'Недостаточно шейк-коинов';
-    p.balance -= item.price;
+    if (p.balance < price) return 'Недостаточно шейк-коинов';
+    p.balance -= price;
     store.counts[id]--;
     p.bag[id]++;
     return null;
   }
 
-  function activate(p, id) {
+  function activate(p, id, longer = 1) {
     const item = items[id];
     if (!item || item.id !== id || !(p.bag[id] > 0)) return 'Этого буста нет в инвентаре';
     const now = Date.now();
     if (active(p, now)[item.type] > 1) return 'Буст этого типа уже активен';
     p.bag[id]--;
     if (item.type === 'luck') p.luckMult = item.mult;
-    p[item.type] = item.type === 'next' ? item.mult : now + item.duration * 1000;
+    p[item.type] = item.type === 'next' ? item.mult : now + Math.round(item.duration * longer) * 1000;
     return null;
   }
 
@@ -2527,7 +2575,7 @@ const chance=w=>(w*100).toLocaleString('ru-RU',{maximumSignificantDigits:w<.001?
 const pct=w=>(w*100).toLocaleString('ru-RU',{maximumFractionDigits:w<.0001?4:w<.001?3:2})+'%';
 const timer=t=>{let s=Math.max(0,Math.ceil((t-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const theme=r=>'style="--t:'+tints[r]+'"';
-const chestImg=()=>'<img draggable="false" alt="" src="'+chestSrc+'">';
+const chestImg=()=>'<img draggable="false" alt="" src="'+gdChestSrc()+'">';
 const link=(where,label,cls='secondary')=>`<button class="${cls}" data-go="${where}">${label}</button>`;
 const btn=(key,label,cls='secondary',value='',disabled=false,more='')=>`<button type="button" class="${cls}" data-act="${key}" data-value="${value}" ${disabled?'disabled':''} ${more}>${label}</button>`;
 const sq=(key,label,ico,val='')=>btn(key,line(ico),'square',val,false,'title="'+label+'" aria-label="'+label+'"');
@@ -2552,7 +2600,12 @@ const wnGoods=[
  {id:'spark',name:'Искра удачи',desc:'Удача ×5 на следующий бокс, минимум редкая карта.',price:wnFromShop(4),bag:4,art:'spark5'},
  {id:'change',name:'Золотой термос',desc:'Шейк-коины ×2 на 5 минут.',price:wnFromShop(2),bag:2,art:'thermos'},
  {id:'aurora',name:'Северное сияние',desc:'Сияние над площадью, мятный свет сундука и рамка аватара.',price:wnFromShop(5),skin:'aurora',art:'aurora'},
- {id:'ember',name:'Янтарный фонарь',desc:'Тёплый закат над площадью, янтарный свет сундука и рамка аватара.',price:300,skin:'ember',art:'lantern'}
+ {id:'ember',name:'Янтарный фонарь',desc:'Тёплый закат над площадью, янтарный свет сундука и рамка аватара.',price:300,skin:'ember',art:'lantern'},
+ {id:'forest',name:'Хвойный лес',desc:'Зелёное сияние над тёмными елями.',price:300,skin:'forest'},
+ {id:'ruby',name:'Рубиновый закат',desc:'Алое небо и тёплый свет сундука.',price:380,skin:'ruby'},
+ {id:'lilac',name:'Сиреневая полночь',desc:'Фиолетовая ночь с розовым сиянием.',price:450,skin:'lilac'},
+ {id:'palace',name:'Ледяной дворец',desc:'Ясное морозное утро, сундук светится белым.',price:550,skin:'palace'},
+ {id:'neon',name:'Неоновый каток',desc:'Бирюза и фуксия, самое яркое сияние.',price:800,skin:'neon'}
 ];
 const nySkins=[{name:'Салют',skin:'salute',desc:'Салют над площадью не смолкает, сундук светится неоном.'},{name:'Бой курантов',skin:'clock',desc:'Золотой закат, янтарный свет сундука и рамка аватара.'}];
 const wnSkinIds=[...wnGoods.filter(x=>x.skin),...nySkins].map(x=>x.skin);
@@ -2662,7 +2715,7 @@ function wnTransaction(p,action,value,day=wnDay()){
  if(!g.skin&&(!Number.isSafeInteger(p.bag[g.bag])||p.bag[g.bag]<0||p.bag[g.bag]===Number.MAX_SAFE_INTEGER))return '';
  w.flakes-=g.price;
  if(g.skin){w.owned.push(g.skin);w.skin=g.skin;return 'Куплено и надето: '+g.name}
- p.bag[g.bag]++;return '«'+g.name+'» добавлен в «Мои бусты»';
+ p.bag[g.bag]++;return '«'+g.name+'» добавлен в «Мои вещи»';
 }
 function wnAction(action,value,shownDay){
  if(section!=='winter')return;
@@ -2742,16 +2795,11 @@ function nyNight(){
   const action=done?'<span class="wn-status wn-done">'+line('check')+'Получено</span>':ready?btn('wnClaim','Забрать '+wnPrice(q.reward),'wn-btn wn-gold',q.id,false,'data-day="'+w.day+'"'):'<span class="wn-status">Награда '+wnPrice(q.reward)+'</span>';
   return '<article class="wn-quest"><div class="wn-mark"><span class="wn-item-art">'+sprites[q.art]+'</span></div><div class="wn-qcopy"><h3>'+q.name+'</h3><p>'+q.desc+'</p><div class="wn-progress"><progress value="'+n+'" max="'+q.goal+'" aria-label="'+q.name+'"></progress><b>'+n+' из '+q.goal+'</b></div></div><div class="wn-qaction">'+action+'</div></article>';
  }).join('');
- const products=wnGoods.map(g=>{
-  const owned=g.skin&&w.owned.includes(g.skin),wear=owned&&w.skin===g.skin,miss=g.price-w.flakes;
-  const control=owned?btn('wnWear',wear?'Снять':'Надеть','wn-btn '+(wear?'wn-selected':''),wear?'':g.skin):btn('wnBuy','Купить '+wnPrice(g.price),'wn-btn',g.id,miss>0);
-  return '<article class="wn-product"><span class="wn-tile">'+icon(g.art)+'</span><h3>'+g.name+'</h3><p>'+g.desc+'</p>'+control+'<span class="wn-miss">'+(wear?'Сейчас надето':owned?'Куплено':miss>0?'Не хватает '+num(miss):g.skin?'Останется навсегда':'Можно купить')+'</span></article>';
- }).join('');
  return '<div class="nyNight"><div class="wn-intro"><div class="wn-copy"><h1>Ледяная ночь</h1><p>Школу замело, но свет в окнах горит. Открывай боксы, собирай снежинки и меняй их на припасы.</p></div><div class="wn-wallet"><small>Твои снежинки</small>'+wnPrice(w.flakes)+'</div></div>'+
  '<div class="wn-how">'+wnFlake()+'<p>За бокс дают <b>от 2 до 24 снежинок</b>, чем реже карта, тем больше. Ледяная мутация добавляет ещё <b>6</b>.</p>'+link('home','К боксам '+line('right'),'wn-inline')+'</div>'+
  w21Notebook(me)+'<div class="goTiles goOne">'+goTile('data-go="expeditions"','peak','Экспедиции',tripText(),tripBack(me)||'','tripTile')+'</div>'+wnExtraPage(w)+
  '<div class="wn-section-title"><h2>Задания на сегодня</h2><span class="wn-sub">'+(can?'Можно забрать: '+can:'Новые появятся в полночь')+'</span></div><div class="wn-quests">'+questRows+'</div>'+
- '<div class="wn-section-title"><h2>Зимняя лавка</h2>'+link('bag','Мои бусты '+line('right'),'wn-inline')+'</div><div class="wn-goods">'+products+'</div><p class="wn-foot">Бусты попадают в «Мои бусты», там их и включают. Снежинки и оформление хранятся в этом профиле.</p></div>';
+ '<div class="goTiles goOne">'+goTile('data-go="winter:lavka"','cocoa','Зимняя лавка','Припасы, украшения двора и снег другого вида')+'</div></div>';
 }
 
 // ---------- Ивент: подарок дня, снеговик, снежки ----------
@@ -3164,8 +3212,8 @@ function go(where){
  $('toast').classList.remove('show');
  closeDialog();
  if(where.startsWith('winter:')){nyTab=where.slice(7);where='winter'}
- if(['shop','bag','case'].includes(where))shopMode=where==='shop'?'buy':where;
- section=where==='bag'||where==='case'?'shop':where;
+ if(['shop','bag','case','desk','style'].includes(where))shopMode=where==='shop'?'buy':where;
+ section=['bag','case','desk','style'].includes(where)?'shop':where;
  if(section==='album')filters=resetFilters();
  paint();window.scrollTo(0,0);v21ViewIn();
 }
@@ -3208,7 +3256,7 @@ function boostText(){
 }
 function boostButton(){
  const active=boostText();
- return icon('potion')+(active.length?'<span>'+active.join('<br>')+'</span>':'Бусты'+(sum(me.bag)?'<b>'+sum(me.bag)+'</b>':''));
+ return icon('potion')+(active.length?'<span>'+active.join('<br>')+'</span>':'Вещи'+(gdHas()?'<b>'+gdHas()+'</b>':''));
 }
 
 
@@ -4360,30 +4408,8 @@ function opts(labels,key,current){
  return `<select id="${key}" aria-label="${key==='r'?'Редкость':key==='v'?'Версия':key==='m'?'Мутация':'Порядок карт'}">${labels.map(([val,word])=>`<option value="${val}" ${val===current?'selected':''}>${word}</option>`).join('')}</select>`;
 }
 function itemName(item){return (item.type==='coins'?'Коины':'Удача')+' ×'+item.mult}
-function itemTime(item){return item.type==='next'?'На следующий бокс, минимум редкая карта':'На '+item.duration/60+' минут'}
-function shop(){
- const bag=shopMode==='bag',active=Game.active(me);
- const used=Object.keys(active).filter(k=>active[k]>1);
- const goods=Game.items.filter(it=>!bag||me.bag[it.id]).sort((a,b)=>bag?0:Number(!!db.store.counts[b.id])-Number(!!db.store.counts[a.id]));
- const tabs=`<div class="tabs">${btn('store','Витрина',shopMode==='buy'?'selected':'','buy')}${btn('store','Мои бусты ('+sum(me.bag)+')',bag?'selected':'','bag')}${btn('store','Кейс',shopMode==='case'?'selected':'','case')}</div>`;
- if(shopMode==='case')return casePage(tabs);
- const status=used.length?`<div class="status">${icon('potion')}Активно ${used.map(k=>k==='next'?'<b>Следующий бокс ×'+active[k]+'</b>':'<b>'+(k==='luck'?'Удача':'Коины')+' ×'+active[k]+' · <span data-until="'+me[k]+'">'+timer(me[k])+'</span></b>').join('')}</div>`:'';
- return `<section class="wrap inner store">
- ${pageHead('shop','Магазин',tabs)}
- ${status}
- <div class="stockLine">${info(bag?'Буст начнёт действовать после активации.':'Купленные усиления хранятся в разделе «Мои бусты».')}${!bag?'<div>'+line('clock')+' Обновление через <b id="stockTime">'+timer(db.store.until)+'</b></div>':''}</div>
- ${goods.length?`<div class="shopGrid">${goods.map(item=>{
-  const j=item.id,n=bag?me.bag[j]:db.store.counts[j],has=active[item.type]>1,enough=me.balance>=item.price;
-  const option=bag?btn('activate',has?'Уже активно':'Активировать','primary wide',j,has):btn('buy',n?('<span>Купить<span class="prep"> за</span></span>'+coins(item.price)):'Распродано','primary wide',j,!n||!enough);
-  return `<article class="goods ${!n?'sold':''}" ${theme([2,2,4,4,1,5][j])}>
-   <div class="merch">${item.type==='next'?chestImg():icon(item.type==='luck'?'potion':'coin')}<b>×${item.mult}</b></div>
-   <div><h3>${itemName(item)}</h3>${info(itemTime(item))}</div>
-   <div class="availability">${!bag&&n&&!enough?'Не хватает '+coins(item.price-me.balance):n?(bag?'В запасе · ':'В наличии · ')+n:'Нет в наличии'}</div>
-   ${option}</article>`;
- }).join('')}</div>`:blank('Пока нет бустов','Купи усиление на витрине и активируй его здесь.','shop','На витрину','potion')}
- ${info('Удача чаще даёт редкие карты и ценные мутации: ×10 сильнее ×5, а ×5 сильнее ×2. С ×5 и ×10 карта будет минимум редкой. Бусты удачи не складываются, работает самый сильный.')}
- </section>`;
-}
+const gdLonger=p=>1+gdUp(p,'pot')*.1;
+function itemTime(item){const t=Math.round(item.duration*gdLonger(me));return item.type==='next'?'На следующий бокс, минимум редкая карта':'На '+Math.floor(t/60)+' мин.'+(t%60?' '+t%60+' сек.':'')}
 // ---------- Лидеры ----------
 // Вкладка: название, столбец в базе, значение у местного профиля.
 const boards={
@@ -4430,7 +4456,7 @@ async function cloudRank(){
 }
 function profile(){
  showDialog('profile',`${part('','Профиль')}
- <div class="identity">${avatar(idx)}<h3>${esc(me.name)}${c21Title(me)}</h3>${sq('rename','Изменить имя','edit')}</div>
+ <div class="identity">${gdFramed(gdState(me).wear.frame)}<h3>${esc(me.name)}${c21Title(me)}</h3>${sq('rename','Изменить имя','edit')}</div>
  <dl class="numbers"><div><dt>Шейк-коины</dt><dd>${coins(me.balance)}</dd></div><div><dt>Открыто боксов</dt><dd>${num(me.opens)}</dd></div><div><dt>Всего карт</dt><dd>${num(sum(me.inv))}</dd></div></dl>
  ${cloudPanel()}
  <h4>Игроки в этом браузере</h4>
@@ -4880,6 +4906,7 @@ const winter=(()=>{
   wind+=((storm?2.6:.35)*(Math.sin(t*.21)+.5*Math.sin(t*.53+2))-wind)*dt*.5;
   cx.clearRect(0,0,W,H);
   gusts(storm,dt);
+  const fall=document.body.dataset.fall||'',tint=fall==='sRain'?gdPaints.sRain[1]:null;
   for(let pass=0;pass<3;pass++){
    cx.fillStyle=['#8fa6dc','#d3e2fb','#ffffff'][pass];cx.globalAlpha=[.6,.85,.95][pass];
    for(const f of flakes){
@@ -4890,6 +4917,8 @@ const winter=(()=>{
     f.x+=(wind*(10+f.z*34)+Math.sin(t*1.3+f.p)*(3+f.z*4)+f.vx)*dt;f.y+=((7+f.z*25)*(storm?2.5:1)+f.vy)*dt;
     if(f.y>H+4||f.x<-W*.2||f.x>W*1.2)spawn(f,true);
     const x=f.x|0,y=f.y|0;
+    if(fall&&f.z>.86){cx.drawImage(gdBit(fall,f.p*9|0),x-2,y-2);continue}
+    if(tint)cx.fillStyle=tint[(f.p*9|0)%tint.length];
     if(f.z>.975){cx.fillRect(x-2,y,5,1);cx.fillRect(x,y-2,1,5);cx.fillRect(x-1,y-1,3,3)}
     else if(pass===2)cx.fillRect(x,y,2,2);else cx.fillRect(x,y,1,1);
    }
@@ -4913,7 +4942,7 @@ const winter=(()=>{
  }
  function aura(el,dt){
   const c=el.getContext('2d'),w=el.width,h=el.height,x0=w/2,y0=h/2+3,skin=document.body.dataset.wnSkin;
-  const sure=bellSure(me),heat=runHeat(),[a,b]=sure?['#fff0a0','#ffb52e']:nyFeverOn(nyState(me))?['#ff5a6e','#ffd75e']:nyState(me).sel?nyBoxes[nyState(me).sel].tones:skin==='salute'?['#ff8af0','#7fe0ff']:skin==='clock'?['#fff3c4','#ffc845']:skin==='aurora'?['#6dffc0','#b787ff']:skin==='ember'?['#ffb056','#ff6d5e']:heat>.45?['#ffd25c','#ff7a4d']:['#ffce5c','#c56bff'];
+  const sure=bellSure(me),heat=runHeat(),[a,b]=sure?['#fff0a0','#ffb52e']:nyFeverOn(nyState(me))?['#ff5a6e','#ffd75e']:nyState(me).sel?nyBoxes[nyState(me).sel].tones:nyLooks[skin]?.chest?nyLooks[skin].chest:heat>.45?['#ffd25c','#ff7a4d']:['#ffce5c','#c56bff'];
   const pow=charge?Math.min(1,(t-charge)/.6):Math.max(heat*.5,sure?.6:0),breath=.5+.5*Math.sin(t*1.6);
   c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';
   for(let i=0;i<14;i++){
@@ -4929,7 +4958,7 @@ const winter=(()=>{
   }
   c.globalCompositeOperation='source-over';c.globalAlpha=1;
  }
- function scene(dt){let e;if(e=$('plaza'))plaza.draw(e,dt,charge);if(e=$('aura'))aura(e,dt)}
+ function scene(dt){let e;if(e=$('plaza'))plaza.draw(e,dt,charge);if(e=$('aura'))aura(e,dt);if(e=$('yard'))gdYard.draw(e,t)}
  function loop(now){
   requestAnimationFrame(loop);
   if(paused||document.hidden||now-last<30)return;
@@ -5697,20 +5726,21 @@ function confirmPurchase(i){
  const item=Game.items[i];
  if(restock()){paint();toast('Ассортимент обновлён');return}
  showDialog('buy',part('shop','Купить буст?')+`<p>${itemName(item)} · ${itemTime(item).toLowerCase()}</p>
- ${info('После покупки буст появится в разделе «Мои бусты».')}
- ${btn('pay','Купить за '+coins(item.price),'primary wide',i)}${btn('close','Отмена','textButton')}`);
+ ${info('Буст появится в «Моих вещах», там его и включают.')}
+ ${btn('pay','Купить за '+coins(gdBoostPrice(me,item)),'primary wide',i)}${btn('close','Отмена','textButton')}`);
 }
 function transact(action,i){
  const buy=action==='pay';
- const err=buy?Game.buy(me,db.store,i):Game.activate(me,i);
+ const err=buy?Game.buy(me,db.store,i,gdBoostPrice(me,Game.items[i])):Game.activate(me,i,gdLonger(me));
  closeDialog();
- if(!err)save();paint();if(!err)winter.burst($('wallet'),['#ffc845','#ffeb9a','#d8792a'],34,60);toast(err||(buy?'Покупка добавлена в «Мои бусты»':itemName(Game.items[i])+' · Буст активирован'));
+ if(!err)save();paint();if(!err)winter.burst($('wallet'),['#ffc845','#ffeb9a','#d8792a'],34,60);toast(err||(buy?'Буст лежит в «Моих вещах»':itemName(Game.items[i])+' · Буст активирован'));
 }
 function dispatchGameAction(b){
  if(!b||b.disabled||busy)return;
  if(b.dataset.go){go(b.dataset.go);return}
  const a=b.dataset.act,v=b.dataset.value,i=+v;
  if(battleAction(a,v)||towerAction(a,v)||cloudAction(a)||adminAction(a,v))return;
+ if(a?.startsWith('gd-')){gdAction(a.slice(3),v);return}
  if(a?.startsWith('ny-')){nyAction(a.slice(3),v,b);return}
  const own={x21:x21Action,w21:w21Action,c21:c21Action}[a?.slice(0,3)];if(own&&a[3]==='-'){own(a,v);return}
  switch(a){
@@ -5742,7 +5772,7 @@ function dispatchGameAction(b){
  case 'rarity':goAlbum(i);break;
  case 'owned':filters.only=!!i;paint();break;
  case 'card':case 'version':showCard(i);break;
- case 'store':shopMode=v;paint();break;
+ case 'store':shopMode=v;paint();window.scrollTo(0,0);break;
  case 'buy':confirmPurchase(i);break;
  case 'pay':case 'activate':transact(a,i);break;
  case 'rank':rankBy=v;paint();break;
@@ -6565,11 +6595,11 @@ const caseRoll=(rnd=Math.random)=>{
 const STOP=58,caseStrip={tiles:null,at:0,won:false,veil:false};
 const caseTile=(c,on)=>{const i=Battle.postOf(c),t=towers[i],m=Battle.postMut(c),veil=t.r===6&&(caseStrip.veil||towerHidden(i));if(veil)return `<span class="caseTile mut0 ${on?'won':''}" style="--t:${tints[t.r]}"><span class="caseFace">${postUnknown(i)}</span><b>???</b><small>${rarity[t.r]}</small></span>`;return `<span class="caseTile mut${m} ${on?'won':''}" style="--t:${tints[t.r]};--mut:${Game.mutations[m].color}"><span class="caseFace">${postPainting(Battle.postOf(c))}</span><b>${t.name}</b><small>${m?Game.mutations[m].name:rarity[t.r]}</small></span>`};
 const freshTiles=()=>Array.from({length:STOP+8},()=>caseRoll());
-function casePage(tabs){
+function casePage(){
  const s=towerState(me),free=s.free>0,miss=CASE-me.balance;
  if(!caseStrip.tiles){caseStrip.tiles=freshTiles();caseStrip.at=5;caseStrip.won=false}
  const from=Math.max(0,Math.floor(caseStrip.at)-8);
- return `<section class="wrap inner store casePage">${pageHead('shop','Магазин',tabs)}
+ return `<section class="wrap inner store casePage">${storeHead()}
  <div class="caseBox"><div class="caseHead"><span class="caseArt">${icon('pack')}</span><div><h2>Кейс учеников</h2><p>Внутри один ученик. Он встаёт на обе боковые башни в бою, а повторы идут на его улучшение.</p></div></div>
  <div class="caseWindow"><div class="caseStrip" id="caseStrip" style="--at:${caseStrip.at-from}">${caseStrip.tiles.slice(from,from+18).map((c,i)=>caseTile(c,caseStrip.won&&from+i===STOP)).join('')}</div><i class="caseMark" aria-hidden="true"></i></div>
  <div class="caseActions" id="caseActions">${btn('caseOpen',free?'Открыть бесплатно':'<span>Крутить за</span>'+coins(CASE),'primary caseGo','',!free&&miss>0)}
@@ -6734,6 +6764,7 @@ function j21CloudMarks(p){
  const f=wnState(p).fish;if(f.plays||f.best||f.done||f.log.some(Boolean))bits.push(['fish',f.day,f.plays,f.best,f.log,f.done]);
  if(p.bell)bits.push(['bell',p.bell]);
  if(p.ny&&nyTouched(nyState(p)))bits.push(['ny',nyState(p)]);
+ if(p.gd&&gdTouched(p))bits.push(['gd',...gdMark(p)]);
  if(p.diary)bits.push(['diary',diaryState(p)]);
  if(p.audio21){
   const a=a21Prefs(p);bits.push(['a21',a.enabled,a.volume]);
@@ -6815,7 +6846,7 @@ function cloudTake(state,replace){
 function cloudDeeds(p){
  const add=a=>Array.isArray(a)?a.reduce((n,x)=>n+(Array.isArray(x)?add(x):Number(x)||0),0):0,w=p.winter21||{},n=p.winterNight||{};
  return [Number(p.opens)||0,add(w.claimed)+add(w.cards)+add(p.diary)+add(Object.values(p.lv||{}))+add(Object.values(p.tw?.lv||{}))+(Number(p.tw?.opened)||0)+
-  (Number(p.expedition21?.runs)||0)+(p.c21?.claimed?.length||0)+(p.c21?.known?.length||0)+(n.owned?.length||0)+(Number(n.man)||0)+nyDeeds(p),Number(w.xp)||0];
+  (Number(p.expedition21?.runs)||0)+(p.c21?.claimed?.length||0)+(p.c21?.known?.length||0)+(n.owned?.length||0)+(Number(n.man)||0)+nyDeeds(p)+gdDeeds(p),Number(w.xp)||0];
 }
 // Этого нельзя лишиться при любом выборе: опыт пропуска, карты витрины, рекорд рыбалки, рецепты и отправленный поход.
 // Монеты и награды не складываем: незабранное остаётся доступным.
@@ -7318,7 +7349,12 @@ async function saySend(form){
 // Окно открывается один раз после обновления. Для следующего выпуска поменять VERSION и news, а late очистить.
 // Мелкое дополнение дописать в конец late: кто уже видел прошлое, увидит только новое.
 const VERSION='2.0';
-const late=[['2.0.1','eye','Секрет в кейсе','В кейсе учеников спрятана секретная карта, шанс 0,15%. Кто это, узнает только тот, кто её выбьет.']],RELEASE=late.at(-1)?.[0]||VERSION;
+const late=[['2.0.1','eye','Секрет в кейсе','В кейсе учеников спрятана секретная карта, шанс 0,15%. Кто это, узнает только тот, кто её выбьет.'],
+ ['2.1','setA','Полный магазин','28 новых вещей за коины: шпаргалка, золотой мел, учебник, чай из учительской и другие. Одни срабатывают на следующем боксе, другие действуют много боксов подряд.'],
+ ['2.1','cocoa','Зимняя лавка','Теперь это отдельная вкладка ивента: 30 вещей за снежинки, новое небо, другой снег и украшения для школьного двора.'],
+ ['2.1','desk','Кабинет','Семь улучшений навсегда. Прибавка к коинам, меньше ожидания, мешок побольше.'],
+ ['2.1','felt','Стиль','Перекрась бокс, выбери эффект выпадения и рамку аватара.'],
+ ['2.1','case3','Вещь дня','Каждый день одна вещь в магазине и одна в лавке со скидкой 40%.']],RELEASE=late.at(-1)?.[0]||VERSION;
 const news=[
  ['chest4','Новогодняя площадь','Новый главный экран: ёлка, салют, школьные часы и отсчёт до Нового года. Все разделы теперь внизу.'],
  ['golem','Хранитель часов','Ледяной голем заморозил куранты. Каждый бокс бьёт по нему. Двенадцать ударов, двенадцать наград.'],
@@ -7490,6 +7526,7 @@ const sparks=(()=>{
  let on=false,last=0,W=1,H=1;
  const shapes={
   dot:(x,y,b)=>{const s=b.a>b.l*.7?1:b.s;cx.fillStyle=b.c;cx.fillRect(x,y,s,s)},
+  bit:(x,y,b)=>cx.drawImage(gdBit(b.id,b.s),x-2,y-2),
   star:(x,y,b)=>{const s=b.a>b.l*.6?1:2;cx.fillStyle=b.c;cx.fillRect(x-s,y,s*2+1,1);cx.fillRect(x,y-s,1,s*2+1)},
   coin:(x,y,b)=>{const w=[4,3,1,3][Math.floor(b.a*14+b.s)%4],o=(4-w)>>1;cx.fillStyle='#8a4a1f';cx.fillRect(x+o-1,y,w+2,4);cx.fillRect(x+o,y-1,w,6);cx.fillStyle='#ffc845';cx.fillRect(x+o,y,w,4);cx.fillStyle='#fff3b0';cx.fillRect(x+o,y,1,2)}
  };
@@ -7516,6 +7553,11 @@ const sparks=(()=>{
    if(calm.matches||!el?.isConnected)return;
    const [x,y,w,h]=mid(el);
    for(let i=0;i<n&&bits.length<420;i++){const a=R()*6.2832,v=power*(.35+R());bits.push({k:shape,x:x+(R()-.5)*w*.7,y:y+(R()-.5)*h*.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8-power*.45,g:110,a:-wait,l:.55+R()*.8,s:R()<.4?3:2,c:colours[R()*colours.length|0]})}
+   wake();
+  },
+  fling(el,id,n=30,power=90){
+   if(calm.matches||!el?.isConnected||!gdPaints[id])return;const [x,y,w,h]=mid(el);
+   for(let i=0;i<n&&bits.length<420;i++){const a=R()*6.2832,v=power*(.35+R());bits.push({k:'bit',id,x:x+(R()-.5)*w*.6,y:y+(R()-.5)*h*.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8-power*.5,g:92,a:-R()*.12,l:.9+R()*1.1,s:i})}
    wake();
   },
   coins(from,n=9,each){
@@ -7596,7 +7638,7 @@ function galeTick(){
 
 // ---------- Серия: боксы подряд без долгих пауз ----------
 const run={n:0,until:0,who:-1},RUN_WAIT=20000,RUN_STEP=.03,RUN_MAX=.3;
-const runAlive=()=>run.n>0&&run.who===idx&&Date.now()<run.until;
+const runAlive=()=>run.n>0&&run.who===idx&&(Date.now()<run.until||gdOn(me,'gum'));
 const runBonus=n=>Math.min(RUN_MAX,Math.max(0,n-1)*RUN_STEP);
 function runStep(reward){
  run.n=runAlive()?run.n+1:1;run.who=idx;run.until=Infinity; // пока идёт выпадение, время серии стоит
@@ -7608,7 +7650,7 @@ function runTick(){
  for(const el of document.querySelectorAll('.openBox .run')){
   if(el.hidden===show)el.hidden=!show;if(!show)continue;
   const t='×'+run.n;if(el.firstChild.nodeValue!==t)el.firstChild.nodeValue=t;
-  el.style.setProperty('--left',Math.max(0,Math.min(100,(run.until-Date.now())/RUN_WAIT*100))+'%');
+  el.style.setProperty('--left',Math.max(0,Math.min(100,gdOn(me,'gum')?100:(run.until-Date.now())/RUN_WAIT*100))+'%');
  }
 }
 
@@ -7750,7 +7792,7 @@ function nyState(p){
 const nyPower=s=>sum(s.hang.map(x=>nyToyPow[x]));
 const nyWishReady=(p,s=nyState(p))=>s.wish>=0&&s.wn>=nyWishNeed[nyTeacher(s.wish).r];
 const nyFeverOn=(s,now=Date.now())=>s.until>now&&s.until-now<=NY_FEVER+6e4;
-const nySackN=(s,now=Date.now())=>s.sack?Math.max(0,Math.min(NY_SACK,Math.floor((now-s.sack)/NY_SACK_MS))):0;
+const nySackN=(s,now=Date.now())=>s.sack?Math.max(0,Math.min(gdSackMax(),Math.floor((now-s.sack)/NY_SACK_MS))):0;
 function nyDoor(now=Date.now()){const a=new Date(now);return Math.min(14,Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-NY_FROM)/864e5))}
 const nyCalOpen=(s,now)=>nyCal.map((_,i)=>i).filter(i=>i<=nyDoor(now)&&!(s.cal>>i&1));
 const nyYearReady=(s,now=Date.now())=>!s.year&&now>=NY_AT&&now<NY_TILL+31*864e5;
@@ -7780,20 +7822,24 @@ function nyStrike(p,s,n,out){
  s.hit+=n;s.dmg=wnAdd(s.dmg,n);
  for(let q=nyStage(s.lv);s.hit>=q.hp;q=nyStage(s.lv)){s.hit-=q.hp;s.lv++;nyGive(p,q.gain);out.beat.push({lv:s.lv,gain:q.gain})}
 }
+function nyLotoCheck(p,s){
+ const out={lines:0,full:false};nyLines.forEach((l,i)=>{if(!(s.lines>>i&1)&&(s.got&l)===l){s.lines|=1<<i;out.lines++;s.m=wnAdd(s.m,15)}});
+ if(s.got===65535){out.full=true;s.card++;s.got=s.lines=0;nyGive(p,{orb:2,m:40})}
+ return out;
+}
 // Что приносит каждый открытый бокс, кроме карты и коинов
 function nyLoot(p,drop,k,o={}){
- const s=nyState(p),c=Game.copy(drop.slot),r=c.r,m=c.mutation,rng=o.rng||Math.random,out={m:0,hit:0,orb:0,toy:0,beat:[],cells:0,lines:0,full:false,wish:!!drop.wished};
+ const s=nyState(p),c=Game.copy(drop.slot),r=c.r,m=c.mutation,rng=o.rng||Math.random,on=o.on||{},out={m:0,hit:0,orb:0,toy:0,beat:[],cells:0,lines:0,full:false,wish:!!drop.wished};
  s.box[k]=wnAdd(s.box[k],1);if(!s.sack)s.sack=Date.now();
- out.m=(nyMand[r]+(nyMut(m)?3:0))*(o.fever?2:1);s.m=wnAdd(s.m,out.m);
- if(!o.fever)s.fev=Math.min(100,s.fev+3+r*2+(m?3:0)+(k?6:0));
+ out.m=(nyMand[r]+(nyMut(m)?3:0))*(o.fever?2:1)*(on.magnet?2:1);s.m=wnAdd(s.m,out.m);
+ if(!o.fever)s.fev=Math.min(100,s.fev+(3+r*2+(m?3:0)+(k?6:0))*(on.fire?2:1));
  if(++s.step>9){s.step=0;s.orb++;out.orb=1}
- if(rng()<.3){out.toy=r>5?5:r>3?4:r>1?2:1;out.cell=nyToyAdd(s,out.toy)}
- out.hit=Math.round(nyHit[r]*(nyMut(m)?2:m>5?1.5:1));nyStrike(p,s,out.hit,out);
+ if(on.net||rng()<.3){out.toy=r>5?5:r>3?4:r>1?2:1;out.cell=nyToyAdd(s,out.toy)}
+ out.hit=Math.round(nyHit[r]*(nyMut(m)?2:m>5?1.5:1)*(on.hammer?2:1));nyStrike(p,s,out.hit,out);
  if(s.wish>=0){if(drop.wished)s.wn=0;else s.wn=Math.min(nyWishNeed[nyTeacher(s.wish).r],s.wn+1)}
  const x={reward:drop.reward,toy:out.toy};
  nyLotoCard(s.card).forEach((g,i)=>{if(!(s.got>>i&1)&&nyLoto[g][1](c,x)){s.got|=1<<i;out.cells++}});
- nyLines.forEach((l,i)=>{if(!(s.lines>>i&1)&&(s.got&l)===l){s.lines|=1<<i;out.lines++;s.m=wnAdd(s.m,15)}});
- if(s.got===65535){out.full=true;s.card++;s.got=s.lines=0;nyGive(p,{orb:2,m:40})}
+ Object.assign(out,nyLotoCheck(p,s));
  for(const [key,n] of [['open',1],['rare',r>0],['epic',r>1],['mut',m>0],['nymut',nyMut(m)],['gold',c.v>0],['coins',drop.reward],['hit',out.hit],['eng',teacherSubject[Math.floor(c.id/3)]==='eng'],['paid',k>0],['loto',out.cells]])if(n)nyJobAdd(s,key,+n);
  return out;
 }
@@ -7801,15 +7847,17 @@ function nyLoot(p,drop,k,o={}){
 function nyOpenOne(p,originals,k=0,o={}){
  const s=nyState(p),box=nyBoxes[k],ticket=k&&s.free[k]>0;
  if(k&&!ticket&&(box.gift||s.m<box.price))return null;
- const only=nyWishReady(p,s)?s.wish:-1;
- const drop=Game.open(p,originals,{...box.rule,free:k>0||!!o.free,only});
+ const only=nyWishReady(p,s)?s.wish:-1,plan=gdPlan(p,k,o);
+ const drop=Game.open(p,originals,{...plan.rule,free:k>0||!!o.free,only});
  if(drop.wait||drop.captcha)return {drop};
  if(k){if(ticket)s.free[k]--;else s.m-=box.price}
  drop.wished=only>=0;
+ const gd=gdSpend(p,plan,drop);
  const serial=o.serial?o.serial(drop.reward):0,tree=Math.round(drop.reward*nyPower(s)/100);
  p.balance=wnAdd(p.balance,serial+tree);
- const flakes=wnDrop(p,drop),text=flakes?w21BoxDrop(p):'',loot=nyLoot(p,drop,k,o);
- return {drop,card:Game.copy(drop.slot),serial,tree,flakes,text,loot,k};
+ let flakes=wnDrop(p,drop);if(plan.run.mitten){const w=wnState(p);w.flakes=wnAdd(w.flakes,flakes);flakes*=2}
+ const text=flakes?w21BoxDrop(p):'',loot=nyLoot(p,drop,k,{...o,on:plan.run});if(plan.run.moto){const w=w21State(p);w.tickets=wnAdd(w.tickets,1)}
+ return {gd,drop,card:Game.copy(drop.slot),serial,tree,flakes,text,loot,k};
 }
 function nyMerge(s,a,b){
  if(a===b||!s.toys[a]||s.toys[a]!==s.toys[b]||s.toys[a]>7)return 0;
@@ -8119,7 +8167,7 @@ const plaza=(()=>{
  // Неподвижная часть собирается один раз на размер и оформление
  function paintFar(skin){
   far=document.createElement('canvas');far.width=W;far.height=H;const g=far.getContext('2d'),G=geo.ground;
-  const sky=skin==='ember'?['#2a174e','#5c2461','#a23a63','#e0695a','#ffab63']:skin==='clock'?['#1a1038','#3a1a4e','#6b2a50','#a8553f','#e8a052']:skin==='salute'?['#0e0a2e','#1d1150','#3a1a72','#6a2b86','#a04a94']:skin==='aurora'?['#071b2e','#0b2a48','#124363','#1c6478','#3c9a8e']:['#0b0d33','#141650','#23236f','#3b3590','#6a55ac'];
+  const sky=nyLook(skin).sky;
   const n=sky.length-1;for(let y=0;y<G;y++){const k=y/G*n,i=Math.min(n-1,k|0),f=k-i;g.fillStyle=sky[i];g.fillRect(0,y,W,1);g.fillStyle=sky[i+1];for(let x=0;x<W;x++){const d=((x&3)*4+(y&3)*7+((x>>1)&1)*3+(y&1)*2)%16/16;if(f>d+.03)g.fillRect(x,y,1,1)}}
   if(back.complete&&back.naturalWidth){let x=Math.round(.69*W-467);if(W>640)x=0;else x=Math.max(W-640,Math.min(0,x));geo.ix=x;for(let q=x;q<W;q+=640)g.drawImage(back,q,G-206)}
   // Снег площади: от света фонарей к тёмному краю
@@ -8147,8 +8195,8 @@ const plaza=(()=>{
   g.globalAlpha=1;g.drawImage(far,0,0);
   for(const [x,y,p,z] of stars){const a=.35+.65*Math.abs(Math.sin(t*(.6+z)+p));g.globalAlpha=a*(1-y/G);g.fillStyle='#fff';g.fillRect(x,y,1,1);if(z>.93){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}}
   // Сияние
-  const tones=skin==='ember'?['#ffb46b','#ff7d7d']:skin==='aurora'?['#6dffc0','#c58bff','#e0fff2']:skin==='clock'?['#ffd75e','#ff9b5e']:['#5ff0c4','#8f7bff'];
-  tones.forEach((tone,k)=>{g.fillStyle=tone;for(let x=0;x<W;x+=2){const y=H*.13+k*15+Math.sin(x*.028+t*.35+k*2)*9+Math.sin(x*.011-t*.22+k)*14,l=17+9*Math.sin(x*.06+t*.6+k*3),a=(skin==='aurora'?.42:.17)*(.55+.45*Math.sin(x*.09+t*.9+k));g.globalAlpha=Math.max(0,a*.45);g.fillRect(x,y-l|0,2,l*.6|0);g.globalAlpha=Math.max(0,a);g.fillRect(x,y-l*.4|0,2,l*.4|0)}});
+  const {tones,glow=.17}=nyLook(skin);
+  tones.forEach((tone,k)=>{g.fillStyle=tone;for(let x=0;x<W;x+=2){const y=H*.13+k*15+Math.sin(x*.028+t*.35+k*2)*9+Math.sin(x*.011-t*.22+k)*14,l=17+9*Math.sin(x*.06+t*.6+k*3),a=glow*(.55+.45*Math.sin(x*.09+t*.9+k));g.globalAlpha=Math.max(0,a*.45);g.fillRect(x,y-l|0,2,l*.6|0);g.globalAlpha=Math.max(0,a);g.fillRect(x,y-l*.4|0,2,l*.4|0)}});
   // Салют
   const now=Date.now(),hot=now>=NY_AT&&now<NY_AT+864e5,eve=now>=NY_AT-6*36e5&&now<NY_AT;
   if((next-=dt)<0){next=skin==='salute'?.7+R()*1.4:hot?.5+R():eve?2.5+R()*3:7+R()*8;rocket(W*(.08+R()*.84),H*(.07+R()*.26),R()<.3)}
@@ -8160,6 +8208,7 @@ const plaza=(()=>{
   if(geo.ix!==undefined){const d=new Date(),x=geo.ix+468,y=G-206+136;if(x<W+8){g.fillStyle='#fff6dc';g.fillRect(x-4,y-4,9,9);g.fillStyle='#2a1838';const hand=(a,l)=>{for(let k=0;k<=l;k++)g.fillRect(Math.round(x+Math.sin(a)*k),Math.round(y-Math.cos(a)*k),1,1)};hand((d.getHours()%12+d.getMinutes()/60)*TAU/12,2);hand(d.getMinutes()*TAU/60,4);
    if(fest){g.globalAlpha=.25+.2*Math.sin(t*6);g.fillStyle='#ffd75e';for(let r=9;r<16;r+=3){g.fillRect(x-r,y-r,r*2+1,1);g.fillRect(x-r,y+r,r*2+1,1);g.fillRect(x-r,y-r,1,r*2+1);g.fillRect(x+r,y-r,1,r*2+1)}g.globalAlpha=1}}}
   for(const x of geo.lamps||[]){g.globalAlpha=.1+.02*Math.sin(t*5+x);g.fillStyle='#ffe08a';for(let r=22;r>5;r-=6){g.beginPath();g.arc(x+.5,G-42,r,0,TAU);g.fill()}g.globalAlpha=1}
+  if(!geo.small){g.imageSmoothingEnabled=false;gdSky(g,gdDeco(me),W,G,t,false);gdPlaza(g,W,H,G,t)}
   // Огни и игрушки на ёлке
   const tr=nyTree(geo.tree),x0=geo.tx-tr.width/2,y0=geo.ty-tr.height,step=Math.floor(t*(charge||fever?13:2.2));
   for(let i=0;i<34;i++){const v=.17+.7*((i*.381)%1),half=.42*v+.02,x=x0+tr.width*(.5+half*Math.sin(i*2.4)),y=y0+tr.height*v,on=(i+step)%3!==0,tone=['#ffd75e','#ff6b6b','#7fe3ff','#c6ff9a','#d59bff'][i%5];if(on){g.globalAlpha=.22;g.fillStyle=tone;g.fillRect(x-2|0,y-2|0,5,5);g.globalAlpha=1;g.fillStyle=tone;g.fillRect(x|0,y|0,1,1);g.fillRect(x|0,y+1|0,1,1)}else{g.globalAlpha=.6;g.fillStyle='#0c3527';g.fillRect(x|0,y|0,1,1)}}
@@ -8255,11 +8304,11 @@ function header(){
  if(!$('logo').firstChild)$('logo').innerHTML=icon('cap');
  const s=nyState(me),w=wnState(me),pip=wnReady(w),here=section==='expeditions'?'winter':section;
  $('dock').innerHTML=sections.map(([id,name,sym])=>`<button data-go="${id}" class="${id==='home'?'dockMain':''}${inMore(id)?' extra':''}" ${here===id?'aria-current="page"':''}><span class="dockArt">${sym==='box'?chestImg():icon(sym)}</span><span>${name}</span>${id==='winter'&&pip?'<i class="pip" title="Можно забрать награды">'+pip+'</i>':''}</button>`).join('');
- $('extras').innerHTML=`<button class="chip" data-act="ny-shop" title="Мандарины" aria-label="Мандарины: ${num(s.m)}. Открыть мандариновую лавку">${icon('mand')}<b>${s.m<1e4?num(s.m):s.m<1e6?Math.floor(s.m/1e3)+'к':purseText(s.m)}</b></button><button class="chip chipFlake" data-go="winter:night" title="Снежинки" aria-label="Снежинки: ${num(w.flakes)}">${wnFlake()}<b>${purseText(w.flakes)}</b></button>`;
+ $('extras').innerHTML=`<button class="chip" data-act="ny-shop" title="Мандарины" aria-label="Мандарины: ${num(s.m)}. Открыть мандариновую лавку">${icon('mand')}<b>${s.m<1e4?num(s.m):s.m<1e6?Math.floor(s.m/1e3)+'к':purseText(s.m)}</b></button><button class="chip chipFlake" data-go="winter:lavka" title="Снежинки" aria-label="Снежинки: ${num(w.flakes)}. Открыть зимнюю лавку">${wnFlake()}<b>${purseText(w.flakes)}</b></button>`;
  walletPaint();
  $('wallet').title=num(me.balance)+' шейк-коинов';
  $('wallet').setAttribute('aria-label','Баланс · '+num(me.balance)+' шейк-коинов');
- $('profile').innerHTML=avatar(idx)+line('down');
+ $('profile').innerHTML=gdFramed(gdState(me).wear.frame)+line('down');document.body.dataset.fall=gdState(me).wear.fall;
  $('profile').title=me.name+' · Меню и профиль';
 }
 function moreMenu(){
@@ -8279,7 +8328,7 @@ function opener(label){
  const cost=k&&!full?`<em class="boxPrice">${s.free[k]?'×'+s.free[k]:icon('mand')+b.price}</em>`:'';
  return `<button class="openBox ${full?'feverGo':''}" data-act="open" data-label="${text}"><span>${text}</span>${cost}<i class="run" title="Серия: боксы подряд без пауз" hidden>×1</i></button>`;
 }
-const nyChest=k=>`<img draggable="false" alt="" src="${nyChests[k]}">`;
+const nyChest=k=>`<img draggable="false" alt="" src="${k?nyChests[k]:gdChestSrc()}">`;
 function nyThumbs(s){
  return `<div class="boxPick" role="group" aria-label="Какой бокс открыть">${nyBoxes.map((b,k)=>{
   if(b.gift&&!s.free[k])return '';
@@ -8309,7 +8358,7 @@ function nyBoss(s){
 }
 function home(){
  const s=nyState(me),box=nyBoxes[s.sel],sack=nySackN(s),cal=nyCalOpen(s).length,jobs=nyJobReady(s).length,power=nyPower(s),done=nyLotoCount(s);
- const probabilities=Game.odds(luck(),Math.max(bellSure(me)?4:0,box.rule?.floor||0),box.rule?.gilt?c=>c.v>0:null);
+ const rule=gdPlan(me,s.sel).rule,probabilities=Game.odds(luck(),Math.max(bellSure(me)?4:0,rule.floor||0),rule.gilt?c=>c.v>0:rule.fit||null);
  const details=rarity.map((name,r)=>{
   const total=sum(Game.cards.map(c=>c.r===r?probabilities[c.id]:0));
   return `<button class="rarity" ${theme(r)} data-act="rarity" data-value="${r}" title="Посмотреть карты">
@@ -8319,8 +8368,8 @@ function home(){
  <canvas id="plaza" aria-hidden="true"></canvas>
  ${nyClock(s)}${nyBoss(s)}
  <button type="button" class="treePlate" data-go="winter:tree">Ёлка класса<b>${power?'+'+power+'% коинов':'Повесь игрушку'}</b></button>
- <div class="boxName"><h1>${box.name}</h1><p>${box.about}</p></div>
- <div class="treasure"><canvas id="aura" width="400" height="248" aria-hidden="true"></canvas><span id="beam" aria-hidden="true"></span>
+ <div class="boxName"><h1>${box.name}</h1><p>${gdAbout(s.sel)}</p></div>
+ <div class="treasure"><canvas id="aura" width="400" height="248" aria-hidden="true"></canvas><span id="beam" aria-hidden="true"></span>${gdChips()}
   <button class="chest" data-act="open" aria-label="Открыть: ${box.name.toLowerCase()}" tabindex="-1">${nyChest(s.sel)}</button></div>
  <div class="openArea">${nyThumbs(s)}${opener('Открыть')}${nyMeters(s)}</div>
  <nav class="evs evL" aria-label="Новогодние события">
@@ -8330,7 +8379,7 @@ function home(){
   <button type="button" class="ev" id="boost" data-go="bag">${nyBoost()}</button></nav>
  <nav class="evs evR" aria-label="Подарки">
   ${nyEv('data-act="ny-orb"',icon('orb'),'Шар',s.orb||'',s.orb?'Разбей':s.step+'/10')}
-  ${nyEv('data-act="ny-sack"',icon('sack'),'Мешок',sack===NY_SACK?'!':'','<span id="sackN">'+sack+'/'+NY_SACK+'</span>')}
+  ${nyEv('data-act="ny-sack"',icon('sack'),'Мешок',sack===gdSackMax()?'!':'','<span id="sackN">'+sack+'/'+gdSackMax()+'</span>')}
   ${nyEv('data-act="ny-jobs"',icon('task'),'Поручения',jobs||'')}
   ${nyEv('data-go="case"',icon('pack'),'Кейс',towerState(me).free||'')}</nav>
  <div class="tools">${sq('rw-settings','Звук, снег и анимации','rwGear')}${a21Button()}${document.fullscreenEnabled?sq('screen','Во весь экран',document.fullscreenElement?'shrink':'expand'):''}</div>
@@ -8341,11 +8390,11 @@ function home(){
  <div class="oddsLinks">${mutationButton()}${btn('catalog','<span class="allPrefix">Все </span>карты '+line('arrow'),'all')}</div></div>
  <div class="rarities">${details}</div></section>`;
 }
-function nyBoost(){const a=boostText(),n=sum(me.bag);return `<span class="evArt">${icon('potion')}</span><b>Бусты</b><span class="boostNow">${a.length?a.join('<br>'):n?'×'+n:''}</span>`}
+function nyBoost(){const a=boostText(),n=gdHas();return `<span class="evArt">${icon('potion')}</span><b>Вещи</b><span class="boostNow">${a.length?a.join('<br>'):n?'×'+n:''}</span>`}
 const nyLotoCount=s=>{let n=0,x=s.got;while(x){n+=x&1;x>>=1}return n};
 function homeTiles(){
  const fresh=diaryReady(me),storm=w21Storm(w21State(me)).live;
- return `<nav class="goTiles wrap" aria-label="Занятия">${goTile('data-go="winter:night"','wnEvent',storm?'Снежная буря':'Ледяная ночь','Пропуск, рыбалка и лавка',(passReady(w21State(me))?1:0)+(wnGiftReady(wnState(me))?1:0)+wnQuestReady(wnState(me))||'')}${goTile('data-act="diary"','diary','Дневник',fresh?'Новых оценок: '+fresh:'Средний балл '+diaryAvg(me),fresh||'')}${goTile('data-go="expeditions"','peak','Экспедиции',tripText(),tripBack(me)||'','tripTile')}${labTiles()}</nav>`;
+ return `<nav class="goTiles wrap" aria-label="Занятия">${goTile('data-go="winter:night"','wnEvent',storm?'Снежная буря':'Ледяная ночь','Пропуск, рыбалка и задания',(passReady(w21State(me))?1:0)+(wnGiftReady(wnState(me))?1:0)+wnQuestReady(wnState(me))||'')}${goTile('data-act="diary"','diary','Дневник',fresh?'Новых оценок: '+fresh:'Средний балл '+diaryAvg(me),fresh||'')}${goTile('data-go="expeditions"','peak','Экспедиции',tripText(),tripBack(me)||'','tripTile')}${labTiles()}</nav>`;
 }
 // ---------- Открытие ----------
 function openBox(){
@@ -8376,13 +8425,13 @@ function drawBox(){
   if(!calm.matches&&chosenAutoReveal(c))await playReveal(c);else await chestShow(c);
   busy=false;paint();if(!a21Seen.has(c))a21Play('hit',c.r,c.mutation);
   plaza.hit(loot.hit);if(c.r>3||c.mutation>5&&mutationTier[c.mutation]>3)plaza.launch(4+c.r);
-  const notes=[drop.sure?'Звонок сработал':'',run.n>1?'Серия ×'+run.n+': +'+Math.round(runBonus(run.n)*100)+'% коинов':'',got.tree?'Ёлка: +'+num(got.tree)+' коинов':'',drop.luck>1?'Удача ×'+drop.luck:'',drop.coins>1?'Коины ×'+drop.coins:'',got.text,poor?(nyBoxes[k].gift?'Дальше школьный бокс':'Мандарины кончились, дальше школьный бокс'):''].filter(Boolean);
+  const notes=[drop.sure?'Звонок сработал':'',run.n>1?'Серия ×'+run.n+': +'+Math.round(runBonus(run.n)*100)+'% коинов':'',got.tree?'Ёлка: +'+num(got.tree)+' коинов':'',...gdNotes(got.gd),drop.luck>1?'Удача ×'+drop.luck:'',drop.coins>1?'Коины ×'+drop.coins:'',got.text,poor?(nyBoxes[k].gift?'Дальше школьный бокс':'Мандарины кончились, дальше школьный бокс'):''].filter(Boolean);
   const q=nyStage(nyState(me).lv),left=q.hp-nyState(me).hit;
   showDialog('win',`<div class="reward ${c.mutation?'mutated':''}" ${theme(c.r)}>
      <h2 id="popup-title">${loot.wish?'Желание исполнилось':c.mutation===15?'Оригинал 1/1':drop.fresh?'Новая карта':'Карта получена'}</h2>
      ${c.r>1||c.mutation?'<span class="rays r'+Math.min(8,c.r)+'" aria-hidden="true"></span>':''}${tiltCard(c)}
      ${rewardMutation(c,drop.luck)}
-     <div class="gain">${coins(drop.reward+got.serial+got.tree,'+')}<span class="wn-gain" aria-label="Снежинки">+${got.flakes}${wnFlake()}</span>${nySum(loot.m,'+')}<i></i>×${num(me.inv[drop.slot])}</div>
+     <div class="gain">${coins(drop.reward+got.serial+got.tree+got.gd.coins,'+')}<span class="wn-gain" aria-label="Снежинки">+${got.flakes}${wnFlake()}</span>${nySum(loot.m,'+')}<i></i>×${num(me.inv[drop.slot])}</div>
      <div class="loot"><span class="lootBoss" title="Урон голему">${icon('golem')}<b>−${loot.hit}</b><i style="--k:${left/q.hp*100}%"></i></span>${loot.toy?`<span title="Игрушка в коробке">${icon('toy'+loot.toy)}${loot.cell<0?'в мандарины':nyToys[loot.toy-1]}</span>`:''}${loot.orb?`<span class="lootHot">${icon('orb')}Шар-сюрприз</span>`:''}${loot.cells?`<span ${loot.lines||loot.full?'class="lootHot"':''}>${icon('loto')}${loot.full?'Лото закрыто':loot.lines?'Ряд лото: +'+15*loot.lines:'+'+loot.cells+' в лото'}</span>`:''}</div>
      ${loot.beat.map(b=>`<p class="beat">${icon('golem')}<span><b>${b.lv<13?'Удар '+b.lv+' из 12':'Удар '+b.lv}</b>${nyGain(b.gain)}</span></p>`).join('')}
      ${notes.length?info(notes.join('. ')):''}
@@ -8394,6 +8443,7 @@ function drawBox(){
   run.until=Date.now()+RUN_WAIT;
   sparks.coins(modal.querySelector('.gain .coins'),Math.min(14,5+c.r+(c.mutation?2:0)),i=>{if(i===0||i===5)a21Play('coin')});
   if(c.r>1||c.mutation>5)sparks.burst(modal.querySelector('.tiltCard'),[tints[c.r],Game.mutations[c.mutation].color,'#ffffff'],14+c.r*8,60+c.r*8,'star');
+  {const b=gdState(me).wear.burst;if(b)sparks.fling(modal.querySelector('.tiltCard'),b,22+c.r*12,85+c.r*7)}
   if(loot.beat.length)setTimeout(()=>{a21Play('chime',0);sparks.burst(modal.querySelector('.beat'),['#ffc845','#8ccaff','#ffffff'],50,90,'star')},380);
   else if(loot.orb||loot.lines||loot.full)setTimeout(()=>{a21Play('prize');sparks.burst(modal.querySelector('.lootHot'),['#ffc845','#d59bff','#ffffff'],22,60,'star')},420);
   if(nyState(me).fev>99)setTimeout(()=>sparks.burst(modal.querySelector('.feverGo'),['#ff5a3c','#ffc845'],30,70,'star'),500);
@@ -8420,7 +8470,7 @@ function catchDialog(title,list,closed){
  nyFlip=list.slice().sort((a,b)=>closed?0:b.card.r-a.card.r||mutationTier[b.card.mutation]-mutationTier[a.card.mutation]);
  const tot=f=>sum(list.map(f)),beats=list.flatMap(x=>x.loot.beat),fresh=list.filter(x=>x.drop.fresh).length;
  showDialog('ny-catch',`<h2 id="popup-title">${title}</h2>
- <div class="gain">${coins(tot(x=>x.drop.reward+x.serial+x.tree),'+')}<span class="wn-gain">+${tot(x=>x.flakes)}${wnFlake()}</span>${nySum(tot(x=>x.loot.m),'+')}</div>
+ <div class="gain">${coins(tot(x=>x.drop.reward+x.serial+x.tree+x.gd.coins),'+')}<span class="wn-gain">+${tot(x=>x.flakes)}${wnFlake()}</span>${nySum(tot(x=>x.loot.m),'+')}</div>
  <p class="note">${list.length} ${boxWord(list.length)}${fresh?', новых карт: '+fresh:''}, урон голему ${num(tot(x=>x.loot.hit))}${beats.length?'. Голем отступил и отдал: '+beats.map(b=>nyGain(b.gain)).join('; '):''}</p>
  <div class="flips">${nyFlip.map((x,i)=>`<button type="button" class="flip ${closed?'':'open'}" data-act="ny-flip" data-value="${i}" style="--t:${tints[x.card.r]};--d:${closed?0:Math.min(i,16)*45}ms" aria-label="${closed?'Перевернуть карту':x.card.name}"><span class="flipIn">${closed?`<span class="flipBack">${cardBack(tints[x.card.r])}</span>`:''}<span class="flipFront">${cardArt(x.card)}</span></span></button>`).join('')}</div>
  ${closed?btn('ny-flipAll','Перевернуть все','primary wide'):btn('close','Забрать','primary wide')}`,'catchWindow');
@@ -8434,18 +8484,19 @@ function nyFlipOne(i){
 }
 // ---------- Раз в четверть секунды ----------
 function nyTick(){
- const s=nyState(me),now=Date.now(),on=nyFeverOn(s,now),wait=me.last+3000-now,k=s.sel,full=s.fev>99;
+ const s=nyState(me),now=Date.now(),on=nyFeverOn(s,now),wait=me.last+gdWait(me)-now,k=s.sel,full=s.fev>99;
  document.body.dataset.fever=on?'1':'0';
  if(nyFeverWas&&!on){nyFeverWas=false;const list=nyCatch;nyCatch=[];if(section==='home'&&!popup){paint();if(list.length)catchDialog('Улов лихорадки',list,false)}else if(list.length)toast('Лихорадка закончилась. Карт в коллекции: +'+list.length)}
  const locked=busy||!on&&!full&&!k&&wait>0;
  for(const el of document.querySelectorAll('.openBox')){
   const text=busy?'Открываем…':on?'Жми! '+Math.ceil((s.until-now)/1000):!k&&!full&&wait>0?'Ещё '+Math.ceil(wait/1000)+' сек.':el.dataset.label;
   if(el.firstElementChild.textContent!==text)el.firstElementChild.textContent=text;
-  el.disabled=locked;el.style.setProperty('--wait',(on||full||k?0:Math.max(0,wait))/30+'%');
+  el.disabled=locked;el.style.setProperty('--wait',(on||full||k?0:Math.max(0,wait))/gdWait(me)*100+'%');
  }
+ for(const e of document.querySelectorAll('[data-fx]')){const n=gdState(me).run[e.dataset.fx]||0;if(+e.textContent!==n)e.textContent=n}
  if($('fevText')){const t=nyFevText(s);if($('fevText').textContent!==t)$('fevText').textContent=t;$('fevBar').style.setProperty('--k',(on?(s.until-now)/NY_FEVER*100:s.fev)+'%');$('fevBar').parentElement.classList.toggle('full',on||full)}
  const plate=on&&document.querySelector('.bossPlate i');if(plate){const q=nyStage(s.lv);plate.style.setProperty('--k',(q.hp-s.hit)/q.hp*100+'%');plate.firstChild.textContent=q.hp-s.hit}
- if($('sackN')){const t=nySackN(s,now)+'/'+NY_SACK;if($('sackN').textContent!==t)$('sackN').textContent=t}
+ if($('sackN')){const t=nySackN(s,now)+'/'+gdSackMax();if($('sackN').textContent!==t)$('sackN').textContent=t}
  if($('nyClock')){const gift=nyYearReady(s,now);if(gift!==$('nyClock').classList.contains('gift'))$('nyClock').outerHTML=nyClock(s);
   const list=nyClockText(s,now);for(let i=0;i<3;i++){const e=$('nyC'+i);if(e.textContent!==list[i])e.textContent=list[i];e.hidden=!list[i]}$('nyClock').classList.toggle('soon',list[3])}
  // Последние десять секунд года слышно
@@ -8453,7 +8504,7 @@ function nyTick(){
  if(nyYearReady(s,now)&&!yearSeen&&!busy&&!fight&&!on&&(!popup||popup==='win')&&!document.hidden&&gateOpen()&&db.news===RELEASE&&section!=='arena')nyYearShow();
 }
 // ---------- Ивент ----------
-const nyTabs=[['golem','Голем','golem'],['tree','Ёлка','tree2'],['cal','Календарь','calend'],['loto','Лото','loto'],['night','Ледяная ночь','wnEvent']];
+const nyTabs=[['golem','Голем','golem'],['tree','Ёлка','tree2'],['cal','Календарь','calend'],['loto','Лото','loto'],['night','Ледяная ночь','wnEvent'],['lavka','Лавка','cocoa']];
 function wnPage(){
  const s=nyState(me),w=wnState(me);if(!nyParts[nyTab])nyTab='golem';
  const hot={cal:nyCalOpen(s).length,tree:nyHangBetter(s)?'!':'',night:(passReady(w21State(me))?1:0)+(wnGiftReady(w)?1:0)+wnQuestReady(w)+tripBack(me)+(fishFull(w)?1:0)};
@@ -8495,7 +8546,8 @@ const nyParts={
   return `<div class="nyHead"><div><h1>Новогоднее лото</h1><p>Клетка закрывается сама, когда из бокса выпадает подходящая карта. За ряд, столбец или диагональ 15 мандаринов, за всю карточку два шара-сюрприза и 40 мандаринов.</p></div><div class="lotoSum"><b>${n}<small>/16</small></b><span>Карточка ${s.card+1}, рядов ${lines}</span></div></div>
   <ol class="lotoCard">${card.map((g,i)=>{const [t,,k]=nyLoto[g],got=s.got>>i&1,art=typeof k==='number'?badges[k]:k==='dna'?`<span class="icon">${dnaIcon}</span>`:k==='v1'||k==='v2'?`<span class="gemV ${k}"></span>`:k[0]==='l'&&k.length===2?`<span class="lotoLetter">${k[1]}</span>`:k==='toy'?icon('toy1'):subjects[k]?icon(subjects[k].icon):icon(k);return `<li class="${got?'got':''} ${inLine(i)?'lined':''}"><span class="lotoArt">${art}</span><b>${t}</b>${got?`<i>${line('check')}</i>`:''}</li>`}).join('')}</ol>${link('home','Открывать боксы','wn-btn wn-gold')}`;
  },
- night(){return nyNight()}
+ night(){return nyNight()},
+ lavka(s,w){return gdLavka(s,w)}
 };
 // ---------- Окна ----------
 function nyJobsDialog(){
@@ -8551,17 +8603,17 @@ function nyOrbTap(){
  },420);
 }
 // Обновить страницу под открытым окном
-function paintBack(){const y=scrollY,p=popup;page.innerHTML=({home,winter:wnPage})[section]?.()??page.innerHTML;header();winter.still();popup=p;scrollTo(0,y);tick()}
+function paintBack(){const y=scrollY,p=popup;page.innerHTML=({home,winter:wnPage,shop})[section]?.()??page.innerHTML;header();winter.still();popup=p;scrollTo(0,y);tick()}
 function nySackDialog(){
  const s=nyState(me),n=nySackN(s),at=s.sack?s.sack+(n+1)*NY_SACK_MS:0;
- showDialog('ny-sack',`${part('','Мешок Деда Мороза')}<div class="sackArt">${icon('sack')}<b>${n}</b></div><p>Пока тебя нет, в мешок падают школьные боксы: по одному каждые 4 минуты, до ${NY_SACK} штук. Открой их все сразу и переверни карты.</p>
- <p class="wn-sub">${!s.sack?'Мешок начнёт наполняться после первого бокса':n<NY_SACK?'Следующий бокс через <span data-until="'+at+'">'+timer(at)+'</span>':'Мешок полон. Новые боксы не поместятся'}</p>${btn('ny-sackGo',n?'Открыть '+n+' '+boxWord(n):'Пока пусто','primary wide','',!n)}`);
+ showDialog('ny-sack',`${part('','Мешок Деда Мороза')}<div class="sackArt">${icon('sack')}<b>${n}</b></div><p>Пока тебя нет, в мешок падают школьные боксы: по одному каждые 4 минуты, до ${gdSackMax()} штук. Открой их все сразу и переверни карты.</p>
+ <p class="wn-sub">${!s.sack?'Мешок начнёт наполняться после первого бокса':n<gdSackMax()?'Следующий бокс через <span data-until="'+at+'">'+timer(at)+'</span>':'Мешок полон. Новые боксы не поместятся'}</p>${btn('ny-sackGo',n?'Открыть '+n+' '+boxWord(n):'Пока пусто','primary wide','',!n)}`);
 }
 function nySackGo(){
  const s=nyState(me),n=nySackN(s);if(!n)return;
  if(me.captcha){captcha();return}
  const list=[];for(let i=0;i<n;i++){const g=nyOpenOne(me,db.originals,0,{free:true});if(!g||g.drop.captcha)break;list.push(g)}
- s.sack=n===NY_SACK?Date.now():s.sack+n*NY_SACK_MS;if(!save())return;paint();catchDialog('Мешок открыт',list,true);
+ s.sack=n===gdSackMax()?Date.now():s.sack+n*NY_SACK_MS;if(!save())return;paint();catchDialog('Мешок открыт',list,true);
 }
 function nyWishDialog(){
  const s=nyState(me),t=s.wish,all=Array.from({length:Game.cards.length/3},(_,i)=>i).filter(i=>nyTeacher(i).r<nyWishNeed.length).sort((a,b)=>nyTeacher(a).r-nyTeacher(b).r||a-b);
@@ -8636,6 +8688,1338 @@ function nyAction(a,v,b){
   }
  });
 }
+// Вид площади: небо сверху вниз, сияние, свет сундука
+const nyLooks={
+ '':{sky:['#0b0d33','#141650','#23236f','#3b3590','#6a55ac'],tones:['#5ff0c4','#8f7bff']},
+ aurora:{sky:['#071b2e','#0b2a48','#124363','#1c6478','#3c9a8e'],tones:['#6dffc0','#c58bff','#e0fff2'],chest:['#6dffc0','#b787ff'],glow:.42},
+ ember:{sky:['#2a174e','#5c2461','#a23a63','#e0695a','#ffab63'],tones:['#ffb46b','#ff7d7d'],chest:['#ffb056','#ff6d5e']},
+ salute:{sky:['#0e0a2e','#1d1150','#3a1a72','#6a2b86','#a04a94'],tones:['#5ff0c4','#8f7bff'],chest:['#ff8af0','#7fe0ff']},
+ clock:{sky:['#1a1038','#3a1a4e','#6b2a50','#a8553f','#e8a052'],tones:['#ffd75e','#ff9b5e'],chest:['#fff3c4','#ffc845']},
+ palace:{sky:['#0a1f4a','#12407c','#1f6fae','#54aede','#b9ecff'],tones:['#d8f8ff','#8fd8ff','#ffffff'],chest:['#e6fbff','#6fc8ff'],glow:.34},
+ lilac:{sky:['#170b3a','#2e1666','#53258f','#8a45b8','#c98ae0'],tones:['#ff9aea','#b08cff'],chest:['#f0b0ff','#9a6cff'],glow:.3},
+ ruby:{sky:['#1f0a26','#4a0f35','#861a3e','#c43248','#ff7a5a'],tones:['#ff6a7a','#ffb070'],chest:['#ff8a8a','#ffb52e'],glow:.24},
+ forest:{sky:['#04181a','#0a2c2a','#124a3c','#1f6e4c','#5aa86a'],tones:['#8dffa0','#d8ff8a'],chest:['#a8ffb0','#4fd48a'],glow:.3},
+ neon:{sky:['#0a0424','#1b0a4a','#3a0f78','#7a1a9a','#ff3aa8'],tones:['#2affff','#ff4af0','#fff36a'],chest:['#2affff','#ff4af0'],glow:.5}
+};
+const nyLook=skin=>nyLooks[skin]||nyLooks[''];
+// ---------- 2.1: вещи из магазина и зимней лавки ----------
+// Всё лежит в профиле в поле gd и уходит в облако вместе с ним.
+// kind: aim действует на следующий школьный бокс, run на несколько боксов подряд, now срабатывает сразу.
+const gdMissing=p=>{const has=new Set();p.inv.forEach((n,i)=>{if(n>0)has.add(Game.cardOf(i))});return c=>c.r<4&&!has.has(c.id)};
+const gdOf=k=>c=>teacherSubject[Math.floor(c.id/3)]===k;
+// Для учебника подходят предметы, где есть обычные, редкие или эпические учителя: шансы внутри предмета остаются обычными.
+const gdSubjects=Object.keys(subjects).filter(k=>Game.cards.some(c=>c.r<3&&gdOf(k)(c)));
+const gdBoxes=(id,n,name,desc,price,day)=>({id,name,desc,kind:'now',price,day,art:id,list:n});
+const gdGoods=[
+ // --- на следующий бокс
+ {id:'cheat',name:'Шпаргалка',desc:'Эпическая карта или реже.',kind:'aim',price:2500,day:10,rule:()=>({floor:2})},
+ {id:'chalk',name:'Золотой мел',desc:'Золотая или радужная карта.',kind:'aim',price:1500,day:10,rule:()=>({fit:c=>c.v>0})},
+ {id:'felt',name:'Фломастеры',desc:'Радужная карта.',kind:'aim',price:3000,day:10,rule:()=>({fit:c=>c.v===2})},
+ {id:'flask',name:'Колба мутаций',desc:'Мутация точно будет, и только хорошая.',kind:'aim',price:1500,day:10,rule:()=>({mut:'good'})},
+ {id:'copy',name:'Копирка',desc:'Карта выпадет сразу в двух экземплярах. На «Оригинал» не действует.',kind:'aim',price:2000,day:10,rule:()=>({dup:true})},
+ {id:'pen',name:'Красная ручка',desc:'Втрое больше коинов за карту.',kind:'aim',price:2500,day:5,rule:()=>({coins:3})},
+ {id:'book',name:'Учебник',desc:'Выбираешь предмет, и выпадает его учитель.',kind:'aim',price:3000,day:5,rule:(p,s)=>gdSubjects.includes(s.subj)?{fit:gdOf(s.subj)}:null},
+ {id:'lens',name:'Лупа',desc:'Карта, которой у тебя ещё нет. Ищет среди обычных, редких, эпических и мифических.',kind:'aim',price:4000,day:5,rule:p=>{const f=gdMissing(p);return Game.cards.some(f)?{fit:f}:null}},
+ {id:'dipl',name:'Красный диплом',desc:'Мифическая карта или реже.',kind:'aim',price:9000,day:3,rule:()=>({floor:3})},
+ {id:'medal',name:'Золотая медаль',desc:'Легендарная карта или реже.',kind:'aim',price:25000,day:1,rule:()=>({floor:4})},
+ // --- на много боксов
+ {id:'bread',name:'Бутерброд',desc:'На 50% больше коинов за карты.',kind:'run',n:20,price:1500,day:10},
+ {id:'gum',name:'Жвачка',desc:'Серия не сбивается, сколько бы ты ни ждал.',kind:'run',n:30,price:1000,day:10},
+ {id:'hammer',name:'Молоток трудовика',desc:'Вдвое больше урона голему.',kind:'run',n:25,price:1500,day:10},
+ {id:'magnet',name:'Магнит',desc:'Вдвое больше мандаринов.',kind:'run',n:30,price:2000,day:10},
+ {id:'net',name:'Сачок',desc:'Каждый бокс приносит игрушку на ёлку.',kind:'run',n:10,price:2000,day:10},
+ {id:'tea',name:'Чай из учительской',desc:'Школьный бокс готов уже через секунду.',kind:'run',n:40,price:2500,day:10},
+ {id:'clover',name:'Четырёхлистник',desc:'Ни одной обычной карты: минимум редкая.',kind:'run',n:10,price:3000,day:5},
+ // --- сразу
+ gdBoxes('pack10',10,'Стопка боксов','Десять школьных боксов сразу.',1500,10),
+ gdBoxes('pack30',30,'Ящик боксов','Тридцать школьных боксов сразу.',4000,5),
+ {id:'recess',name:'Большая перемена',desc:'Шкала лихорадки сразу полная.',kind:'now',price:3000,day:5,ok:p=>nyFeverOn(nyState(p))?'Лихорадка уже идёт':nyState(p).fev>99?'Шкала уже полная':'',run:p=>{nyState(p).fev=100;return 'Лихорадка готова. Она ждёт на главной'}},
+ {id:'ring',name:'Звонок-дублёр',desc:'Легендарная карта ближе на 25 боксов.',kind:'now',price:6000,day:3,ok:p=>bellSure(p)?'Следующий бокс и так легендарный':'',run:p=>{p.bell=Math.min(BELL-1,wnInt(p.bell)+25);return bellSure(p)?'Звонок! Следующий бокс легендарный':'До легендарной '+bellLeft(p)}},
+ {id:'case3',name:'Три кейса',desc:'Три кейса учеников со скидкой 10%.',kind:'now',price:2700,day:10,gain:{k:3}},
+ {id:'case10',name:'Гора рюкзаков',desc:'Десять кейсов учеников со скидкой 15%.',kind:'now',price:8500,day:3,gain:{k:10}},
+ {id:'keys',name:'Ключи завхоза',desc:'На витрину вернутся все шесть бустов.',kind:'now',price:2500,day:2,run:p=>{db.store.counts=db.store.counts.map(n=>Math.max(1,n));return 'Все бусты снова на витрине'}},
+ {id:'lost',name:'Коробка находок',desc:'Случайная вещь из этого магазина. Кто-то её точно терял.',kind:'now',price:2000,day:5,lost:true},
+ {id:'setA',name:'Пенал отличника',desc:'Шпаргалка, золотой мел, колба мутаций и бутерброд.',kind:'now',price:5500,day:3,set:['cheat','chalk','flask','bread']},
+ {id:'setB',name:'Набор коллекционера',desc:'Лупа, учебник, фломастеры и копирка.',kind:'now',price:9500,day:2,set:['lens','book','felt','copy']},
+ {id:'setC',name:'Набор трудовика',desc:'Молоток, магнит и сачок.',kind:'now',price:4500,day:3,set:['hammer','magnet','net']},
+ // --- зимняя лавка, цены в снежинках
+ {id:'spark',ice:true,name:'Искра удачи',desc:'Буст: удача ×5 на следующий бокс, минимум редкая карта.',kind:'now',price:wnFromShop(4),day:20,boost:4,art:'spark5'},
+ {id:'change',ice:true,name:'Золотой термос',desc:'Буст: шейк-коины ×2 на 5 минут.',kind:'now',price:wnFromShop(2),day:20,boost:2,art:'thermos'},
+ {id:'cocoa',ice:true,name:'Горячее какао',desc:'Шкала лихорадки сразу +50%.',kind:'now',price:75,day:5,ok:p=>nyFeverOn(nyState(p))?'Лихорадка уже идёт':nyState(p).fev>99?'Шкала уже полная':'',run:p=>{const s=nyState(p);s.fev=Math.min(100,s.fev+50);return s.fev>99?'Лихорадка готова. Она ждёт на главной':'Лихорадка '+s.fev+'%'}},
+ {id:'tick',ice:true,name:'Билеты бури',desc:'Три билета на боксы бури.',kind:'now',price:45,day:10,art:'ticket',run:p=>{const s=w21State(p);s.tickets=wnAdd(s.tickets,3);if(!s.start)s.start=Date.now();return 'Билетов бури: '+num(s.tickets)}},
+ {id:'mand50',ice:true,name:'Пакет мандаринов',desc:'50 мандаринов.',kind:'now',price:100,day:10,gain:{m:50}},
+ {id:'mand200',ice:true,name:'Ящик мандаринов',desc:'200 мандаринов.',kind:'now',price:380,day:5,gain:{m:200}},
+ {id:'orb1',ice:true,name:'Шар-сюрприз',desc:'Один шар. Четыре удара, и каждый может поднять приз.',kind:'now',price:80,day:10,gain:{orb:1},art:'orb'},
+ {id:'orb5',ice:true,name:'Коробка шаров',desc:'Пять шаров-сюрпризов.',kind:'now',price:375,day:3,gain:{orb:5}},
+ ...[[1,35],[2,65],[3,105],[4,210]].map(([k,price])=>({id:'nybox'+k,ice:true,name:nyBoxes[k].name,desc:nyBoxes[k].about+'.',kind:'now',price,day:10,gain:{box:[k,1]},chest:k})),
+ {id:'icicle',ice:true,name:'Осколок льда',desc:'Следующая карта будет с Ледяной мутацией.',kind:'aim',price:60,day:10,rule:()=>({mut:7})},
+ {id:'snowball',ice:true,name:'Снежный ком',desc:'Следующая карта будет с Заснеженной мутацией.',kind:'aim',price:90,day:10,rule:()=>({mut:16})},
+ {id:'pine',ice:true,name:'Еловая колба',desc:'Следующая карта будет с новогодней мутацией.',kind:'aim',price:110,day:10,rule:()=>({mut:'ny'})},
+ {id:'watch',ice:true,name:'Карманные куранты',desc:'Следующая карта будет с Полуночной мутацией, коины ×30.',kind:'aim',price:600,day:1,rule:()=>({mut:23})},
+ {id:'mitten',ice:true,name:'Варежки',desc:'Вдвое больше снежинок.',kind:'run',n:30,price:100,day:5},
+ {id:'fire',ice:true,name:'Бенгальский огонь',desc:'Лихорадка копится вдвое быстрее.',kind:'run',n:30,price:60,day:10},
+ {id:'moto',ice:true,name:'Снегокат',desc:'Каждый бокс приносит билет бури.',kind:'run',n:10,price:120,day:5},
+ {id:'axe',ice:true,name:'Ледоруб',desc:'Удар по голему на 100.',kind:'now',price:75,day:10,strike:100},
+ {id:'cracker',ice:true,name:'Хлопушка-великан',desc:'Удар по голему на 400.',kind:'now',price:260,day:3,strike:400},
+ {id:'toys',ice:true,name:'Коробка игрушек',desc:'Три леденца на ёлку.',kind:'now',price:150,day:5,room:3,run:p=>{for(let i=0;i<3;i++)nyToyAdd(nyState(p),3);return 'Три леденца в коробке с игрушками'}},
+ {id:'bird',ice:true,name:'Снегирь',desc:'Игрушка шестого уровня, +'+nyToyPow[6]+'% коинов на ёлке.',kind:'now',price:400,day:2,room:1,gain:{toy:6},art:'toy6'},
+ {id:'ink',ice:true,name:'Чернила',desc:'Письмо Деду Морозу ближе на 10 боксов.',kind:'now',price:40,day:10,wish:10},
+ {id:'seal',ice:true,name:'Сургучная печать',desc:'Письмо Деду Морозу ближе на 50 боксов.',kind:'now',price:180,day:3,wish:50},
+ {id:'keg',ice:true,name:'Бочонок лото',desc:'Закрывает случайную клетку в лото.',kind:'now',price:45,day:5,run:(p,rng=Math.random)=>{
+  const s=nyState(p),free=Array.from({length:16},(_,i)=>i).filter(i=>!(s.got>>i&1)),i=free[Math.floor(rng()*free.length)],name=nyLoto[nyLotoCard(s.card)[i]][0];s.got|=1<<i;nyJobAdd(s,'loto',1);
+  const r=nyLotoCheck(p,s);return 'Закрыта клетка «'+name+'»'+(r.full?'. Карточка собрана!':r.lines?'. Ряд: +'+15*r.lines+' мандаринов':'')}},
+ {id:'badge',ice:true,name:'Значок отличника',desc:'16 опыта зимнего пропуска, это два уровня.',kind:'now',price:120,day:1,ok:p=>w21State(p).xp>=w21Goal?'Пропуск уже пройден':'',run:p=>{w21XP(w21State(p),16);return 'Зимний пропуск: уровень '+Math.floor(w21State(p).xp/8)}},
+ {id:'flare',ice:true,name:'Сигнальная ракета',desc:'Отряд экспедиции сразу возвращается с добычей.',kind:'now',price:60,day:5,ok:p=>{const a=x21Read(p).active;return !a?'Сначала отправь отряд в экспедицию':a.end<=Date.now()?'Отряд уже вернулся':''},run:p=>{const x=x21Read(p),m=x21Route(x.active.id),end=Date.now();x.active={...x.active,start:end-m.seconds*1000,end};p.expedition21=x;return 'Отряд вернулся. Добыча ждёт в экспедициях'}},
+ {id:'icecase',ice:true,name:'Кейс учеников',desc:'Один бесплатный кейс.',kind:'now',price:50,day:10,gain:{k:1},art:'pack'},
+ {id:'setN',ice:true,name:'Новогодний набор',desc:'Шар-сюрприз, подарочный бокс, 50 мандаринов и горячее какао про запас.',kind:'now',price:240,day:2,gain:{orb:1,box:[1,1],m:50},set:['cocoa']}
+];
+for(const g of gdGoods){g.day??=5;g.art??=g.id;g.group=g.kind}
+const gdById=Object.fromEntries(gdGoods.map(g=>[g.id,g]));
+// Прокачка кабинета: каждый уровень остаётся навсегда
+const gdUps=[
+ {id:'desk',name:'Парта у окна',desc:'Коины за каждый бокс',price:[5000,15000,40000,100000,250000],at:n=>'+'+n*5+'%',none:'без прибавки'},
+ {id:'lock',name:'Смазанный замок',desc:'Ожидание школьного бокса',price:[10000,30000,80000,200000,500000],at:n=>(3-n*.2).toLocaleString('ru-RU')+' сек.'},
+ {id:'bell',name:'Заведённый звонок',desc:'С какого бокса звонок начинает счёт до легендарной',price:[8000,25000,60000,150000,350000],at:n=>'с '+n*5+'-го',none:'с нуля'},
+ {id:'sack',name:'Заплатки на мешок',desc:'Сколько боксов влезает в мешок Деда Мороза',price:[4000,12000,30000,75000,180000],at:n=>30+n*6},
+ {id:'pot',name:'Крышка для зелья',desc:'Бусты удачи и коинов действуют дольше',price:[6000,18000,45000,110000,260000],at:n=>'+'+n*10+'%',none:'обычное время'},
+ {id:'tray',name:'Поднос из столовой',desc:'Вещи на много боксов действуют дольше',price:[5000,15000,40000,90000,200000],at:n=>'+'+n*10+'%',none:'обычный запас'},
+ {id:'pal',name:'Дружба с завхозом',desc:'Скидка на всё в школьном магазине, кроме кабинета',price:[10000,30000,75000,180000,400000],at:n=>'−'+n*3+'%',none:'без скидки'}
+];
+const gdLooks={
+ paint:{title:'Краска для бокса',note:'Перекрашивает школьный бокс на главной и в нижней панели.',list:[
+  {id:'pMint',name:'Мятная',price:8000},{id:'pRuby',name:'Рубиновая',price:8000},{id:'pLime',name:'Лаймовая',price:8000},{id:'pRose',name:'Розовая',price:12000},
+  {id:'pCoal',name:'Угольная',price:20000},{id:'pSnow',name:'Белоснежная',price:25000},{id:'pRain',name:'Радужная',price:60000},{id:'pSpace',name:'Космос',price:90000}]},
+ burst:{title:'Эффект выпадения',note:'Разлетается, когда ты получаешь карту. Чем реже карта, тем гуще.',list:[
+  {id:'bConf',name:'Конфетти',price:6000},{id:'bNote',name:'Ноты',price:6000},{id:'bLeaf',name:'Осенние листья',price:9000},{id:'bHeart',name:'Сердца',price:12000},
+  {id:'bPlane',name:'Бумажные самолётики',price:18000},{id:'bBolt',name:'Молнии',price:25000},{id:'bFive',name:'Дождь из пятёрок',price:40000},{id:'bGem',name:'Самоцветы',price:75000}]},
+ frame:{title:'Рамка аватара',note:'Видна в шапке и в твоём профиле.',list:[
+  {id:'fWood',name:'Парта',price:4000},{id:'fChalk',name:'Меловая',price:6000},{id:'fSilver',name:'Серебро',price:12000},{id:'fGold',name:'Золото',price:25000},
+  {id:'fIce',name:'Иней',price:18000},{id:'fNeon',name:'Неон',price:35000},{id:'fFire',name:'Пламя',price:50000},{id:'fRain',name:'Радуга',price:80000}]},
+ fall:{ice:true,title:'Что падает с неба',note:'Меняет снег во всей игре. Обычный снег вернётся, если нажать «Снять».',list:[
+  {id:'sStar',name:'Звездопад',price:200},{id:'sConf',name:'Конфетти',price:200},{id:'sMand',name:'Мандарины',price:250},{id:'sCandy',name:'Леденцы',price:250},
+  {id:'sHeart',name:'Сердечки',price:250},{id:'sLeaf',name:'Хвоинки',price:150},{id:'sGold',name:'Золотой дождь',price:450},{id:'sRain',name:'Цветной снег',price:350}]},
+ deco:{ice:true,many:true,title:'Украшения двора',note:'Встают на школьном дворе в лавке, а на большом экране и на главной.',list:[
+  {id:'dPen',name:'Пингвин',price:120},{id:'dCat',name:'Рыжий кот',price:150},{id:'dFire',name:'Костёр',price:180},{id:'dFort',name:'Снежная крепость',price:200},
+  {id:'dSled',name:'Сани с подарками',price:240},{id:'dIgloo',name:'Иглу',price:260},{id:'dHouse',name:'Пряничный домик',price:300},{id:'dDeer',name:'Северный олень',price:350},
+  {id:'dSlide',name:'Ледяная горка',price:380},{id:'dBall',name:'Воздушный шар',price:500},{id:'dTrain',name:'Новогодний поезд',price:750},{id:'dFly',name:'Упряжка в небе',price:950}]}
+};
+const gdStyles=Object.entries(gdLooks).flatMap(([slot,g])=>g.list.map(x=>Object.assign(x,{slot,ice:!!g.ice}))),gdStyle=Object.fromEntries(gdStyles.map(x=>[x.id,x]));
+const gdClean=new WeakSet();
+function gdState(p){
+ if(p.gd&&gdClean.has(p.gd))return p.gd;
+ const o=p.gd&&typeof p.gd==='object'?p.gd:{},pick=(src,list,max)=>{const r={};for(const g of list){const n=wnInt(src?.[g.id],max);if(n)r[g.id]=n}return r};
+ const own=gdStyles.map(x=>x.id).filter(id=>Array.isArray(o.own)&&o.own.includes(id)),wear={};
+ for(const [slot,g] of Object.entries(gdLooks))if(!g.many)wear[slot]=own.includes(o.wear?.[slot])&&gdStyle[o.wear[slot]].slot===slot?o.wear[slot]:'';
+ const aim=gdById[o.aim]?.kind==='aim'?o.aim:'';
+ p.gd={day:typeof o.day==='string'?o.day.slice(0,10):'',got:pick(o.got,gdGoods,1e4),deal:wnInt(o.deal,3),bag:pick(o.bag,gdGoods),run:pick(o.run,gdGoods.filter(g=>g.kind==='run'),1e6),aim,subj:gdSubjects.includes(o.subj)?o.subj:'',
+  up:pick(o.up,gdUps,5),own,wear,hide:own.filter(id=>gdStyle[id].slot==='deco'&&Array.isArray(o.hide)&&o.hide.includes(id))};
+ gdClean.add(p.gd);return p.gd;
+}
+const gdUp=(p,id)=>gdState(p).up[id]||0;
+const gdOn=(p,id)=>gdState(p).run[id]>0;
+const gdHas=(p=me)=>sum(p.bag)+sum(Object.values(gdState(p).bag));
+function gdToday(p,day=wnDay()){const s=gdState(p);if(s.day!==day){s.day=day;s.got={};s.deal=0}return s}
+const gdLeft=(p,g)=>Math.max(0,g.day-(gdToday(p).got[g.id]||0));
+// Вещь дня: у всех одна и та же, меняется в полночь. Бит 1 для школьного магазина, бит 2 для лавки.
+function gdDealOf(ice,day=wnDay()){
+ const list=gdGoods.filter(g=>!!g.ice===ice&&!g.set&&!g.lost&&g.price>=(ice?60:1500)),n=Math.floor(Date.UTC(...day.split('-').map((x,i)=>i===1?x-1:+x))/864e5);
+ return list[(n*7+(ice?3:0))%list.length];
+}
+const gdSale=(p,g)=>gdDealOf(!!g.ice)===g&&!(gdToday(p).deal&(g.ice?2:1));
+function gdPrice(p,g){
+ const k=(1-(g.ice?0:gdUp(p,'pal')*.03))*(gdSale(p,g)?.6:1);
+ return g.ice?Math.ceil(g.price*k/5)*5:Math.ceil(g.price*k/10)*10;
+}
+const gdBoostPrice=(p,item)=>Math.ceil(item.price*(1-gdUp(p,'pal')*.03)/10)*10;
+const gdPurse=(p,ice)=>ice?wnState(p).flakes:p.balance;
+function gdPay(p,ice,n){if(gdPurse(p,ice)<n)return false;if(ice)wnState(p).flakes-=n;else p.balance-=n;return true}
+function gdBuy(p,id){
+ const g=gdById[id];if(!g)return 'Такой вещи нет';
+ if(!gdLeft(p,g))return 'Сегодня «'+g.name+'» закончилась. Завтра привезут ещё';
+ const price=gdPrice(p,g),sale=gdSale(p,g);
+ if(!gdPay(p,g.ice,price))return g.ice?'Не хватает снежинок':'Не хватает шейк-коинов';
+ const s=gdState(p);s.got[id]=(s.got[id]||0)+1;if(sale)s.deal|=g.ice?2:1;
+ s.bag[id]=wnAdd(s.bag[id]||0,1);return '';
+}
+const gdTake=(s,id)=>{if(!(s.bag[id]>0))return false;if(!--s.bag[id])delete s.bag[id];return true};
+const gdRunN=(p,g)=>Math.round(g.n*(1+gdUp(p,'tray')*.1));
+// Почему вещь сейчас нельзя применить. Пустая строка: можно.
+function gdWhy(p,g){
+ const s=nyState(p);
+ if(g.ok)return g.ok(p);
+ if(g.wish)return s.wish<0?'Сначала загадай учителя в письме':nyWishReady(p,s)?'Желание уже готово':'';
+ if(g.room)return s.toys.filter(x=>!x).length<g.room?'В коробке с игрушками нет места':'';
+ if(g.kind==='aim'&&g.id!=='book'&&!g.rule(p,gdState(p)))return 'У тебя уже есть все карты, которые она ищет';
+ if(g.kind==='aim'&&gdState(p).aim===g.id&&g.id!=='book')return 'Уже заряжена на следующий бокс';
+ if(g.list&&p.captcha)return 'Сначала пройди проверку на главной';
+ return '';
+}
+const gdLostList=()=>gdGoods.filter(g=>!g.ice&&!g.lost&&!g.set&&g.id!=='keys').map(g=>({g,w:1/g.price}));
+function gdLostOdds(){const l=gdLostList(),t=l.reduce((a,x)=>a+x.w,0);return l.map(x=>({g:x.g,p:x.w/t})).sort((a,b)=>b.p-a.p)}
+function gdLostRoll(rng=Math.random){let x=rng();for(const o of gdLostOdds()){if((x-=o.p)<0)return o.g}return gdLostOdds()[0].g}
+// Применить вещь из запаса. Возвращает {text} и то, что нужно показать, или {error}.
+function gdUse(p,id,o={}){
+ const g=gdById[id],s=gdState(p);if(!g||!(s.bag[id]>0))return {error:'Этой вещи нет в запасе'};
+ if(g.id==='book'&&!gdSubjects.includes(o.subj))return {error:'Выбери предмет'};
+ const why=gdWhy(p,g);if(why)return {error:why};
+ if(g.kind==='aim'){
+  if(g.id==='book'&&s.aim==='book'){s.subj=o.subj;return {text:'Учебник: '+subjects[o.subj].name}}
+  gdTake(s,id);if(s.aim)s.bag[s.aim]=wnAdd(s.bag[s.aim]||0,1);s.aim=id;if(o.subj)s.subj=o.subj;
+  return {text:g.name+': действует на следующий школьный бокс'};
+ }
+ gdTake(s,id);
+ if(g.kind==='run'){s.run[id]=wnAdd(s.run[id]||0,gdRunN(p,g));return {text:g.name+': боксов осталось '+s.run[id]}}
+ if(g.list){const list=[];for(let i=0;i<g.list;i++){const x=nyOpenOne(p,db.originals,0,{free:true});if(!x||x.drop.captcha)break;list.push(x)}return {text:'',list}}
+ if(g.lost){const got=gdLostRoll(o.rng);s.bag[got.id]=wnAdd(s.bag[got.id]||0,1);return {text:'В коробке: '+got.name,found:got}}
+ const said=[];
+ if(g.boost!==undefined){p.bag[g.boost]=wnAdd(p.bag[g.boost],1);said.push('Буст «'+itemName(Game.items[g.boost])+'» в «Моих вещах»')}
+ if(g.gain){nyGive(p,g.gain);said.push('Получено: '+nyGain(g.gain))}
+ if(g.set){for(const k of g.set)s.bag[k]=wnAdd(s.bag[k]||0,1);if(!g.gain)said.push('Вещи из набора в запасе: '+g.set.length)}
+ if(g.strike){const out={beat:[]};nyStrike(p,nyState(p),g.strike,out);nyJobAdd(nyState(p),'hit',g.strike);said.push('Голем получил '+g.strike+' урона'+(out.beat.length?'. Награда: '+out.beat.map(b=>nyGain(b.gain)).join('; '):''))}
+ if(g.wish){const n=nyState(p);n.wn=Math.min(nyWishNeed[nyTeacher(n.wish).r],n.wn+g.wish);said.push(nyWishReady(p,n)?'Желание готово: карта в следующем боксе':'Желание: '+n.wn+' из '+nyWishNeed[nyTeacher(n.wish).r])}
+ if(g.run)said.push(g.run(p,o.rng));
+ return {text:said.join('. ')};
+}
+// Что из вещей сработает на этом боксе. Одно и то же правило считает и шансы на главной, и само выпадение.
+function gdPlan(p,k=0,o={}){
+ const s=gdState(p),n=nyState(p),box=nyBoxes[k].rule||{},rule={...box},run={},wish=nyWishReady(p,n),sure=(p.bell|0)>=BELL-1,g=!k&&!o.free&&gdById[s.aim];
+ let aim=null,hold='';
+ if(g){
+  const r=g.rule(p,s);
+  if(!r)hold='сейчас нечего искать';
+  else if((r.floor||r.fit)&&(wish||sure))hold=wish?'ждёт: сначала желание из письма':'ждёт: сначала звонок';
+  else{aim=g;for(const [key,v] of Object.entries(r))rule[key]=key==='coins'?(rule.coins||1)*v:v}
+ }
+ for(const id of Object.keys(s.run)){
+  if(id==='clover'){if(wish||sure||rule.fit||rule.gilt||rule.floor)continue;rule.floor=1}
+  if((id==='tea'||id==='gum')&&(k||o.free)||id==='fire'&&o.fever)continue;
+  run[id]=true;
+ }
+ rule.wait=gdWait(p);rule.bell=gdUp(p,'bell')*5;
+ return {rule,run,aim,hold};
+}
+const gdWait=p=>gdOn(p,'tea')?1000:3000-gdUp(p,'lock')*200;
+// Прибавка коинов от бутерброда и парты, вторая карта от копирки, расход зарядов
+function gdSpend(p,plan,drop){
+ const s=gdState(p),out={coins:Math.round(drop.reward*((plan.run.bread?.5:0)+gdUp(p,'desk')*.05)),dup:false,aim:plan.aim,ended:[]};
+ p.balance=wnAdd(p.balance,out.coins);
+ if(plan.rule.dup&&drop.mutation!==15){p.inv[drop.slot]++;out.dup=true}
+ if(plan.aim)s.aim='';
+ for(const id of Object.keys(plan.run))if(!--s.run[id]){delete s.run[id];out.ended.push(gdById[id].name)}
+ return out;
+}
+const gdSackMax=(p=me)=>NY_SACK+gdUp(p,'sack')*6;
+function gdUpBuy(p,id){
+ const u=gdUps.find(u=>u.id===id),n=u?gdUp(p,id):0;if(!u||n>4||!gdPay(p,false,u.price[n]))return false;
+ gdState(p).up[id]=n+1;return true;
+}
+function gdStyleBuy(p,id){
+ const x=gdStyle[id],s=gdState(p);if(!x||s.own.includes(id)||!gdPay(p,x.ice,x.price))return false;
+ s.own.push(id);if(x.slot in s.wear)s.wear[x.slot]=id;return true;
+}
+function gdStyleWear(p,id){
+ const x=gdStyle[id],s=gdState(p);if(!x||!s.own.includes(id))return false;
+ if(x.slot==='deco'){if(s.hide.includes(id))s.hide=s.hide.filter(k=>k!==id);else s.hide.push(id)}else s.wear[x.slot]=s.wear[x.slot]===id?'':id;
+ return true;
+}
+const gdDeco=p=>{const s=gdState(p);return gdLooks.deco.list.filter(x=>s.own.includes(x.id)&&!s.hide.includes(x.id)).map(x=>x.id)};
+// Для облака порядок полей всегда один и тот же
+const gdMark=p=>{const s=gdState(p),row=(o,l)=>l.map(g=>o[g.id]||0);return [s.day,s.deal,row(s.got,gdGoods),row(s.bag,gdGoods),row(s.run,gdGoods),s.aim,s.subj,row(s.up,gdUps),gdStyles.map(x=>s.own.includes(x.id)?s.hide.includes(x.id)?2:1:0),Object.values(s.wear)]};
+const gdTouched=p=>gdMark(p).some((x,i)=>i>0&&(Array.isArray(x)?x.some(Boolean):x));
+const gdDeeds=p=>{const o=p.gd||{};return sum(Object.values(o.up||{}).map(Number).filter(Number.isFinite))+(o.own?.length||0)};
+// ---------- 2.1: рисунки вещей ----------
+const gdInk={B:'#a8683a',D:'#6e3d26',T:'#e6b073',V:'#2f8a4c',L:'#7fdf8c',K:'#3a3566',C:'#7fd8ff',M:'#ff9a2e',Q:'#c93b57',W:'#dfe7ff',Y:'#ffe9a0',U:'#5b86c8',H:'#ffb8c6'};
+const gdDraw=o=>{for(const [k,v] of Object.entries(o))sprites[k]=pixels(v,gdInk)};
+gdDraw({
+cheat:`
+..xxxxxxx...
+.xwwwwwwxx..
+.xwnnnnwwxx.
+.xwwwwwwwwx.
+.xwnnwnnnwx.
+.xwwwwwwwwx.
+.xwRRRwnnwx.
+.xwwwwwwwwx.
+.xwnnnnwnwx.
+.xwwwwwwwwx.
+.xxxxxxxxxx.`,
+chalk:`
+........xxx.
+.......xyyyx
+......xyygox
+.....xyygox.
+....xyygox..
+...xyygox...
+..xyygox....
+.xwygox.....
+.xwwox......
+.xxxx..w....
+......w..w..
+...w........`,
+felt:`
+..x...x...x.
+.xRx.xgx.xax
+.xRx.xgx.xax
+.xxx.xxx.xxx
+.xwx.xwx.xwx
+.xRx.xgx.xax
+.xRx.xgx.xax
+.xRx.xgx.xax
+.xRx.xgx.xax
+.xrx.xox.xbx
+.xxx.xxx.xxx`,
+flask:`
+....xxxx....
+....xWWx....
+.....xx.....
+....xWWx....
+....xWWx....
+...xWttWx...
+..xWttttWx..
+..xttttttx..
+.xttwttytvx.
+.xtttttttvx.
+.xvvvvvvvvx.
+..xxxxxxxx..`,
+copy:`
+...xxxxxxxx.
+...xWWWWWWx.
+.xxxxxxxxWx.
+.xwwwwwwxWx.
+.xwppppwxWx.
+.xwpllpwxWx.
+.xwpllpwxWx.
+.xwppppwxWx.
+.xwwwwwwxxx.
+.xwnnnnwx...
+.xwwwwwwx...
+.xxxxxxxx...`,
+pen:`
+.........xx.
+........xRRx
+.......xRHRx
+......xRHRx.
+.....xRHRx..
+....xRHRx...
+...xWHRx....
+...xWWx.....
+..xgxx......
+..xx........
+.R..RRR.RR..
+..RR...R....`,
+book:`
+.xxxxxxxxx..
+xbbbbbbbbdx.
+xbyyyyyybdx.
+xbybbbbybdx.
+xbyyyyyybdx.
+xbbbbbbbbdx.
+xbbbggbbbdx.
+xbbbggbbbdx.
+xbbbbbbbbdx.
+xwwwwwwwwwx.
+xddddddddddx
+.xxxxxxxxxx.`,
+lens:`
+...xxxxx....
+..xgggggx...
+.xgCCCCCgx..
+xgCwwCCCCgx.
+xgCwCCCCCgx.
+xgCCCCCCCgx.
+xgCCCCCCCgx.
+.xgCCCCCgx..
+..xgggggxBx.
+...xxxxxxBBx
+.........xBx
+..........x.`,
+dipl:`
+.xxxxxxxxxx.
+xRRRRRRRRRQx
+xRyyyyyyyRQx
+xRRRRRRRRRQx
+xRRyyyyyRRQx
+xRRRRRRRRRQx
+xRRRyyyRRRQx
+xRRygggyRRQx
+xRRygggyRRQx
+xRRRyyyRRRQx
+xQQQQQQQQQQx
+.xxxxxxxxxx.`,
+medal:`
+.xxx....xxx.
+.xbbx..xRRx.
+..xbbxxRRx..
+...xbbRRx...
+....xbRx....
+...xggggx...
+..xgyyyygx..
+.xgyyggyygx.
+.xgyyygyyox.
+.xgyyygyyox.
+..xgyyyyox..
+...xooooxx..`,
+bread:`
+............
+...xxxxxx...
+.xxTTTTTTxx.
+xTTTyTTyTTTx
+xTTTTTTTTTBx
+xLLLLLLLLLLx
+xRRRRwRRRRRx
+xyyyyyyyyyyx
+xTTTTTTTTTBx
+xBTTTTTTTBBx
+.xxxxxxxxxx.`,
+gum:`
+.........xx.
+.......xxHHx
+.....xxHHRRx
+...xxWWHRRx.
+.xxWWWWRRx..
+xHHWWWWxx...
+xHRRWxx.....
+.xRRRx......
+..xxx.xxxx..
+.....xHHHHx.
+.....xRRRRx.
+.....xxxxxx.`,
+hammer:`
+..xxxxxxx...
+.xSSSSSSSx..
+xsswsssssSx.
+xsssssssssx.
+xSSSSSSSSx..
+.xxxxTBxx...
+....xTBx....
+....xTBx....
+....xTBx....
+....xTBx....
+....xTBx....
+....xxxx....`,
+magnet:`
+.xxxx..xxxx.
+xwwSx..xwwSx
+xwwSx..xwwSx
+xxxxx..xxxxx
+xRRQx..xRRQx
+xRRQx..xRRQx
+xRRQx..xRRQx
+xRRRQxxRRRQx
+xRRRRRRRRRQx
+.xRRRRRRRQx.
+..xQQQQQQx..
+...xxxxxx...`,
+net:`
+....xxxxxx..
+...xBBBBBBx.
+..xBwswswsBx
+..xBswswswBx
+..xBwswswsBx
+..xBswswsBx.
+...xBBBBBx..
+...xTxxxx...
+..xTx.......
+.xTx........
+xTx.........
+xx..........`,
+tea:`
+...s..s.....
+....s..s....
+...s..s.....
+.xxxxxxxxx..
+.xwoooooowxx
+.xwwwwwwwwxW
+.xwbwwbwwwxW
+.xwwbbwwwwxW
+.xwwwwwwwwxx
+..xWwwwwWx..
+.xxxxxxxxxx.
+..xsssssssx.`,
+clover:`
+...xx..xx...
+..xLLxxLLx..
+.xLttLLttLx.
+.xLttLLttLx.
+..xLLVVLLx..
+..xLLVVLLx..
+.xLttLLttLx.
+.xLttLLttLx.
+..xLLxVLLx..
+...xx.xVx...
+......xVVx..
+.......xxx..`,
+recess:`
+....xxxx....
+...xyyygx...
+..xyygggox..
+..xyygggox..
+..xyygggox..
+.xyygggggox.
+xggggggggoox
+xxxxxxxxxxxx
+....xoox....
+.....xx.....
+R..R....R..R
+.R........R.`,
+ring:`
+.....xx.....
+....xyyx....
+...xyggox...
+..xyggggox..
+..xyggggox..
+..xyggxgox..
+.xygxxxxxox.
+.xggggxggox.
+xggggggggoox
+xxxxxxxxxxxx
+....xoox....
+.....xx.....`,
+keys:`
+..xxxx......
+.xggggx.....
+xggxxggx....
+xgx..xgx....
+xggxxggxxxx.
+.xgggggggggx
+..xxxxxgxgxx
+..xSSx.xgxgx
+.xSxxSxx.xx.
+.xSx.xSSSSx.
+.xSxxSxSxSx.
+..xSSx.x.x..`,
+lost:`
+...R.xxx.b..
+..xRxyyyxbx.
+.xxRxygyxbxx
+xBBxxxxxxxBx
+xTTTTTTTTTBx
+xTTTxxxTTTBx
+xTTTTTxTTTBx
+xTTTTxTTTTBx
+xTTTTTTTTTBx
+xTTTTxTTTTBx
+xBBBBBBBBBBx
+.xxxxxxxxxx.`,
+setA:`
+.xx.xx..xx..
+xRRxggxxaax.
+xRRxggxxaax.
+xRRxggxxaax.
+xxxxxxxxxxxx
+xppppppppPPx
+xpwwwwwwpPPx
+xpwppppwpPPx
+xpwwwwwwpPPx
+xppppppppPPx
+xPPPPPPPPPPx
+.xxxxxxxxxx.`,
+setB:`
+.xxxxxxxxxx.
+xbbbbbbbbbdx
+xbwwxyyxRRdx
+xbwwxyyxRRdx
+xbwwxyyxRRdx
+xbbbbbbbbbdx
+xbppxLLxMMdx
+xbppxLLxMMdx
+xbppxLLxMMdx
+xbbbbbbbbbdx
+xddddddddddx
+.xxxxxxxxxx.`,
+setC:`
+....xxxx....
+...xx..xx...
+.xxxxxxxxxx.
+xRRRRRRRRRQx
+xRRRRRRRRRQx
+xRRRxggxRRQx
+xxxxxggxxxxx
+xRRRRggRRRQx
+xRRRRRRRRRQx
+xRRRRRRRRRQx
+xQQQQQQQQQQx
+.xxxxxxxxxx.`,
+cocoa:`
+..w..ww.....
+.w..w..w....
+.xxxxxxxxx..
+.xDwwDwwDxxx
+.xDwwDwwDxRx
+.xRRRRRRRx.x
+.xRwRRRwRx.x
+.xRRRwRRRxRx
+.xRwRRRwRxx.
+.xRRRRRRQx..
+..xQQQQQx...
+...xxxxx....`,
+mand50:`
+....V..V....
+...xMMxMMx..
+..xMMMMMMMx.
+.xxxxxxxxxx.
+.xTTTTTTTBx.
+.xTTTTTTTBx.
+.xTTMMMTTBx.
+.xTMMYMMTBx.
+.xTMMMMMTBx.
+.xTTMMMTTBx.
+.xBBBBBBBBx.
+..xxxxxxxx..`,
+mand200:`
+..V..V..V...
+.xMMxMMxMMx.
+xMYMMYMMYMMx
+xMMMMMMMMMMx
+xxxxxxxxxxxx
+xTTTTTTTTTBx
+xBBBBBBBBBDx
+xxxxxxxxxxxx
+xTTTTTTTTTBx
+xBBBBBBBBBDx
+.xxxxxxxxxx.`,
+orb5:`
+...xx..xx...
+..xggxxggx..
+.xaaaxHHHx..
+xawaaxHwHHxx
+xaaaaxHHHHxg
+xxaaxxxHHxxp
+xBxxxBBBxxxx
+xTTTTTTTTTBx
+xTRRTggTttBx
+xTTTTTTTTTBx
+xBBBBBBBBBBx
+.xxxxxxxxxx.`,
+icicle:`
+.....xx.....
+....xwCx....
+....xwCx....
+...xwwCbx...
+...xwCCbx...
+..xwwCCbbx..
+..xwCCCbbx..
+..xwCCCbbx..
+...xwCCbx...
+...xwCbbx...
+....xCbx....
+.....xx.....`,
+snowball:`
+...xxxxxx...
+..xwwwwwWx..
+.xwwwwwwWWx.
+xwwwWwwwwWsx
+xwwwwwwwwWsx
+xwwwwwwWwWsx
+xwwWwwwwwWsx
+xwwwwwwwWWsx
+.xWwwwwWWsx.
+..xWWWWssx..
+...xxxxxx...`,
+pine:`
+....xxxx....
+....xWWx....
+.....xx.....
+....xWWx....
+....xVVx....
+...xWVVWx...
+..xWVLLVWx..
+..xVVLVVVx..
+.xVLRVVLVVx.
+.xVVVLgVVVx.
+.xVVVVVVVVx.
+..xxxxxxxx..`,
+watch:`
+.....xx.....
+....xggx....
+.....xx.....
+...xggggx...
+..xgwwwwgx..
+.xgwwKwwwgx.
+.xgwwKwwwgx.
+.xgwwKKKwgx.
+.xgwwwwwwgx.
+..xgwwwwgx..
+...xggggx...
+....xxxx....`,
+mitten:`
+...xxxxx....
+..xRRRRRx...
+..xRwRwRx...
+..xRRRRRxxx.
+..xRwRwRxRRx
+..xRRRRRRRRx
+..xRRRRRRRx.
+..xQRRRRRx..
+...xxxxxx...
+..xwwwwwwx..
+..xWWWWWWx..
+...xxxxxx...`,
+fire:`
+..y...y..y..
+...g.y.g....
+.y..ggg..y..
+...gwwwg....
+.ygwwwwwgy..
+...gwwwg....
+.y..gSg..y..
+...g.S.g....
+..y..S..y...
+.....S......
+.....S......
+.....S......`,
+moto:`
+......xx....
+.....xsKx...
+....xsxKx...
+.xxx.xRRxx..
+xKKKxRRRRRx.
+xxRRRRRRRRRx
+.xRRwwRRQQxx
+..xxxxxxxx..
+.xKx....xKx.
+xSSSSSSSSSSx
+.xxxxxxxxxx.`,
+axe:`
+..xxxxxxx...
+.xCwwCCCCxx.
+xCwxxxTBxCCx
+xCx..xTBx.xx
+xx...xTBx...
+.....xTBx...
+.....xTBx...
+.....xTBx...
+.....xTBx...
+.....xTBx...
+.....xRRx...
+.....xxxx...`,
+cracker:`
+.R..y..a....
+..y..R....g.
+.a.xxxxx..R.
+..xyyyyyx.y.
+..xxyyyxx...
+.xRRxxxRRx..
+.xRwRRRwRx..
+.xRRwRwRRx..
+.xRRRwRRRx..
+.xRRwRwRQx..
+.xQQQQQQQx..
+..xxxxxxx...`,
+toys:`
+..xx.xx.xx..
+.xRRxwwxLLx.
+.xwRxRwxLwx.
+xxxxxxxxxxxx
+xTTTTTTTTTBx
+xTRRTTTTggBx
+xTRRTTTTggBx
+xTTTTaaTTTBx
+xTTTTaaTTTBx
+xTTTTTTTTTBx
+xBBBBBBBBBBx
+.xxxxxxxxxx.`,
+ink:`
+........xxx.
+.......xwwx.
+......xwWx..
+......xWx...
+...xxxxx....
+...xWWWx....
+..xxxxxxx...
+.xCCCCCCCx..
+.xCddddddx..
+.xddddddKx..
+.xdddddKKx..
+..xxxxxxx...`,
+seal:`
+...xxxxxx...
+.xxRRRRRRxx.
+.xRRRHHRRRx.
+xRRQQQQQQRRx
+xRQRRggRRQRx
+xRQRggggRQRx
+xRQRggggRQRx
+xRQRRggRRQRx
+xRRQQQQQQRQx
+.xRRRRRRRQx.
+.xxQQQQQQxx.
+...xxxxxx...`,
+keg:`
+...xxxxxx...
+..xTTTTTTx..
+.xSSSSSSSSx.
+xTTTTTTTTTBx
+xTTTxxxxTTBx
+xTTxwwRwxTBx
+xTTxwRRwxTBx
+xTTxwwRwxTBx
+xTTTxxxxTTBx
+.xSSSSSSSSx.
+..xBBBBBBx..
+...xxxxxx...`,
+badge:`
+....xxxx....
+...xggggx...
+.xxgyyyygxx.
+xggyRRRRyggx
+xgyyRyyyyygx
+.xgyRRRyygx.
+.xgyyyyRygx.
+xgyyRRRyyygx
+xggyyyyyyggx
+.xxgyyyygxx.
+...xggggx...
+....xxxx....`,
+flare:`
+.y..........
+..gy........
+.ygRxx......
+..xRRRx.....
+..xRHRRx....
+...xRRwwx...
+....xwwwwx..
+.....xwwRRx.
+......xRRRRx
+.......xRRHx
+........xxx.`,
+setN:`
+..xxx..xxx..
+.xyyyxxyyyx.
+.xyxyyyyxyx.
+xxxxxyyxxxxx
+xRRRRyyRRRQx
+xRwRRyyRRwQx
+xyyyyyyyyyyx
+xRRRRyyRRRQx
+xRRwRyyRwRQx
+xRRRRyyRRRQx
+xQQQQooQQQQx
+.xxxxxxxxxx.`,
+desk:`
+xxxxxxxxxxxx
+xdddwwwwdddx
+xddwwbbwwddx
+xddwbbbbwddx
+xdddwwwwdddx
+xxxxxxxxxxxx
+xTTTTTTTTTTx
+xBBBBBBBBBBx
+.xBx....xBx.
+.xBx....xBx.
+.xBx....xBx.
+.xxx....xxx.`,
+lock:`
+...xxxxxx...
+..xSSSSSSx..
+..xSxxxxSx..
+..xSx..xSx..
+.xxxxxxxxxx.
+xggggggggGox
+xgggxxxgggox
+xgggxxxgggox
+xggggxggggox
+xggggxggggox
+xoooooooooox
+.xxxxxxxxxx.`,
+pot:`
+.....xx.....
+....xggx....
+.xxxxxxxxxx.
+xSsssssssSSx
+.xxxxxxxxxx.
+.xppmpppppx.
+xppppppmpPPx
+xpmppppppPPx
+xppppmpppPPx
+xpppppppPPPx
+.xPPPPPPPPx.
+..xxxxxxxx..`,
+tray:`
+............
+...xxx......
+..xWwWx..xx.
+..xwRwx.xTTx
+..xxxxx.xTBx
+.xLLLLLxxxxx
+xxxxxxxxxxxx
+xMMMMMMMMMMx
+xMyyyyyyyyMx
+xxMMMMMMMMxx
+..xxxxxxxx..`,
+pal:`
+....xxxx....
+..xxbbbbxx..
+.xbbbggbbbx.
+.xxxxxxxxxx.
+..xFFFFFFx..
+..xFxFFxFx..
+..xFFFFFFx..
+..xWWWWWWx..
+.xxFFWWFFxx.
+xbbxxFFxxbbx
+xbbbbxxbbbbx
+xxxxxxxxxxxx`
+});
+sprites.pack10=gdStack(2);sprites.pack30=gdStack(3);sprites.case3=gdPile(3);sprites.case10=gdPile(6);
+// Стопки собираются из готовых рисунков сундучка и рюкзака
+function gdMini(kind,x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">${kind.replace(/<\/?svg[^>]*>/g,'')}</g>`}
+function gdStack(rows){
+ const box=pixels('xxxxxxx\nxpgppgx\nxxxxxxx\nxPgyygx\nxPgyygx\nxPgPPgx\nxxxxxxx',gdInk),w=rows*7+2;let out='';
+ for(let r=rows;r>0;r--)for(let i=0;i<r;i++)out+=gdMini(box,1+(rows-r)*3.5+i*7,1+(r-1)*6,1);
+ return `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 ${w} ${rows*6+3}" shape-rendering="crispEdges">${out}</svg>`;
+}
+function gdPile(n){
+ const bag=pixels('..xxx..\n.xbbbx.\nxbbbbbx\nxaaaaax\nxbbgbbx\nxRRRRRx\nxRyyyRx\nxrrrrrx\n.xxxxx.',gdInk),rows=n>3?3:2;let out='';
+ for(let r=rows;r>0;r--)for(let i=0;i<r;i++)out+=gdMini(bag,1+(rows-r)*4+i*8,1+(r-1)*7,1);
+ return `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 ${rows*8+1} ${rows*7+4}" shape-rendering="crispEdges">${out}</svg>`;
+}
+// ---------- Частицы: эффект выпадения и то, что падает с неба ----------
+const gdBits={
+ conf:['ab','ab'],star:['..a..','.aaa.','aabaa','.aaa.','.a.a.'],heart:['.a.a.','aabaa','aaaaa','.aaa.','..a..'],note:['..aaa','..a.a','..a..','aaa..','aa...'],
+ leaf:['..ab.','.aabb','aaabb','.aab.','b....'],plane:['......aa','...aaabb','aaabbbb.','..abba..','..aaba..','..a.a...'],bolt:['..aa','.aa.','aaaa','..a.','.a..'],
+ five:['aaaa','a...','aaa.','...a','a..a','.aa.'],gem:['.aaa.','abbba','aabaa','.aaa.','..a..'],mand:['..v..','.aaa.','abaaa','aaaaa','.aaa.'],candy:['a.aaa.a','aabbbaa','a.aaa.a'],
+ needle:['..a..','.aba.','..a..','.aaa.','ababa','..v..'],flake:['a.a.a','.aba.','abbba','.aba.','a.a.a'],coin:['.aaa.','abbaa','abaaa','aaaaa','.aaa.']
+};
+const gdPaints={
+ bConf:['conf',['#ff5a6e','#ffd75e','#7fe0ff','#8df09a','#c58bff']],bNote:['note',['#c58bff','#7fe0ff','#ffffff']],bLeaf:['leaf',['#ff9a3c','#e0563a','#ffd75e']],bHeart:['heart',['#ff5a8a','#ff8ab0','#ffd0e0']],
+ bPlane:['plane',['#ffffff','#cfe0ff','#ffe9a0']],bBolt:['bolt',['#ffe76a','#a98bff','#ffffff']],bFive:['five',['#ff4a5e','#ff7a6a']],bGem:['gem',['#7fe0ff','#ff7ad0','#8df09a','#ffd75e','#c58bff']],
+ sStar:['star',['#ffe07a','#fff3c0']],sConf:['conf',['#ff5a6e','#ffd75e','#7fe0ff','#8df09a','#c58bff']],sMand:['mand',['#ff9a2e','#ffae55']],sCandy:['candy',['#ff5a6e','#ff9ab0','#7fe3a4']],sHeart:['heart',['#ff6a92','#ff9ab8']],
+ sLeaf:['needle',['#4fbf74','#8ae0a0']],sGold:['coin',['#ffc845','#ffdf7a']],sRain:['flake',['#ff8a9a','#ffd27a','#8df0a8','#8fd8ff','#c9a2ff']]
+};
+const gdLight=(hex,k=.55)=>'#'+[1,3,5].map(i=>{const n=parseInt(hex.slice(i,i+2),16);return Math.round(n+(255-n)*k).toString(16).padStart(2,'0')}).join('');
+const gdBitArt=(id,tone)=>{const [k,tones]=gdPaints[id],c=tone||tones[0];return pixels(gdBits[k].join('\n'),{a:c,b:gdLight(c),v:'#4fae5e'})};
+const gdBitCache=new Map();
+// Маленькая картинка частицы для холста
+function gdBit(id,i){
+ const [k,tones]=gdPaints[id],n=i%tones.length,key=id+n;let c=gdBitCache.get(key);if(c)return c;
+ const a=gdBits[k];c=document.createElement('canvas');c.width=Math.max(...a.map(l=>l.length));c.height=a.length;const g=c.getContext('2d'),col={a:tones[n],b:gdLight(tones[n]),v:'#4fae5e'};
+ a.forEach((l,y)=>[...l].forEach((q,x)=>{if(col[q]){g.fillStyle=col[q];g.fillRect(x,y,1,1)}}));gdBitCache.set(key,c);return c;
+}
+// ---------- Краска для бокса: меняем только фиолетовые доски, золото и замок остаются ----------
+const gdPaintRule={
+ pMint:(h,s,l)=>[.45,s*.75,Math.min(1,l*1.25)],pRuby:(h,s,l)=>[.985,Math.min(1,s*1.05),l*.98],pLime:(h,s,l)=>[.27,s*.85,Math.min(1,l*1.1)],pRose:(h,s,l)=>[.92,Math.min(1,s*.95),Math.min(1,l*1.35)],
+ pCoal:(h,s,l)=>[.68,s*.16,l*.72],pSnow:(h,s,l)=>[.6,s*.25,Math.min(.97,l*1.75+.12)],pRain:(h,s,l,x,y)=>[(x*1.15+y*.15)%1,Math.min(1,s*1.02),Math.min(1,l*1.12)],
+ pSpace:(h,s,l,x,y)=>{const n=Math.sin(x*37.7+y*91.3)*43758.5,f=n-Math.floor(n);return f>.985?[.6,.3,.95]:[.6+.22*Math.sin(x*5+y*4),Math.min(1,s*1.1),l*(.55+.4*Math.sin(x*7-y*5)**2)]}
+};
+const gdChestDone={};
+function gdChest(id){
+ if(gdChestDone[id])return gdChestDone[id];
+ const img=gdChest.img??=Object.assign(new Image(),{src:nyChests[0]});if(!img.complete||!img.naturalWidth){if(!img.onload)img.onload=()=>{header();for(const e of document.querySelectorAll('[data-paint]'))e.src=gdChest(e.dataset.paint)};return nyChests[0]}
+ const c=document.createElement('canvas'),W=c.width=img.naturalWidth,H=c.height=img.naturalHeight,g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+ const d=g.getImageData(0,0,W,H),a=d.data,f=gdPaintRule[id];
+ for(let i=0;i<a.length;i+=4){
+  if(a[i+3]<8)continue;const r=a[i]/255,e=a[i+1]/255,b=a[i+2]/255,mx=Math.max(r,e,b),mn=Math.min(r,e,b),v=mx-mn;if(v<.04)continue;
+  let h=mx===r?((e-b)/v+6)%6:mx===e?(b-r)/v+2:(r-e)/v+4;h/=6;if(h<.68||h>.93)continue;
+  const l=(mx+mn)/2,s=v/(1-Math.abs(2*l-1)||1),px=i/4%W/W,py=(i/4/W|0)/H,[H2,S2,L2]=f(h,s,l,px,py),q=L2<.5?L2*(1+S2):L2+S2-L2*S2,z=2*L2-q;
+  [1/3,0,-1/3].forEach((o,n)=>{let t=((H2+o)%1+1)%1;a[i+n]=255*(t<1/6?z+(q-z)*6*t:t<.5?q:t<2/3?z+(q-z)*(2/3-t)*6:z)});
+ }
+ g.putImageData(d,0,0);return gdChestDone[id]=c.toDataURL();
+}
+const gdChestSrc=()=>{const id=gdState(me).wear.paint;return id?gdChest(id):nyChests[0]};
+// ---------- 2.1: школьный двор с купленными украшениями ----------
+const gdYardInk={x:'#1a1238',w:'#ffffff',W:'#d3e4ff',s:'#9dbcec',S:'#6f8fd0',K:'#2a2f5c',k:'#454b86',o:'#ff9a2e',O:'#d8661c',r:'#e8485c',R:'#a92a4a',g:'#ffcf4a',G:'#c98a24',y:'#fff0a8',b:'#a8683a',B:'#6e3d26',t:'#e6b073',T:'#c98a50',c:'#7fd8ff',C:'#3f8fd8',n:'#4fbf74',N:'#2b7a4a',p:'#ff9ab8',m:'#c58bff',M:'#7c4fd0'};
+const gdYardArt={
+dPen:`
+....xxxx....
+..xxKKKKxx..
+.xKKKKKKKKx.
+.xKwwKKwwKx.
+.xKwxKKxwKx.
+.xKwwoowwKx.
+xKKwwOOwwKKx
+xKkwwwwwwkKx
+xKkwwwwwwkKx
+xKkwwwwwwkKx
+.xKwwwwwwKx.
+.xKKwwwwKKx.
+..xoooooox..
+..xxx..xxx..`,
+dCat:`
+.xx.....xx......
+.xox...xox......
+.xopxxxpox......
+.xooooooox...xx.
+xooxoooxoox.xox.
+xooooooooox.xox.
+xwwwRwwwwox.xox.
+.xwwwwwwoxxxxox.
+.xxrrrrrrxoOoox.
+.xooooooooOoOx..
+.xooOooooooOox..
+.xooOwwoooOoox..
+.xooxwwxoooxox..
+.xwwxwwxwwxwwx..
+..xx.xx.xx.xx...`,
+dFort:`
+xxxxxx....xxxxxx....xxxxxx
+xwwwWx....xwwwWx....xwwwWx
+xwWWWxxxxxxwWWWxxxxxxwWWWx
+xwwwwwwwwwwwwwwwwwwwwwwwWx
+xwWWsWWWWsWWWWsWWWWsWWWWsx
+xssssssssssssssssssssssssx
+xWWWWsWWWWxxxxxxWWWWsWWWWx
+xWWWWsWWWxKKKKKKxWWWsWWWWx
+xsssssssxKKKKKKKKxsssssssx
+xWWsWWWWxKKKKKKKKxWWWWsWWx
+xWWsWWWWxKKKKKKKKxWWWWsWWx
+xsssssssxKKKKKKKKxsssssssx
+xwwwwwwwwwwwwwwwwwwwwwwwwx
+.xxxxxxxxxxxxxxxxxxxxxxxx.`,
+dSled:`
+.......xxxxx..............
+......xrrgrrx..xxxx.......
+.....xxxxgxxxxxnnnnx......
+....xcccxgxmmmxnggnx......
+....xcwcxgxmwmxnnnnxx.....
+xx..xcccxgxmmmxnnnnxxx....
+xrx.xxxxxxxxxxxxxxxxxrx...
+xrrxrrrrrrrrrrrrrrrrrrx...
+xRrrrrrggrrrrggrrrrrrRx.xx
+.xRrrrrrrrrrrrrrrrrrRx.xGx
+.xRRRRRRRRRRRRRRRRRRx..xGx
+..xxxxxxxxxxxxxxxxxx..xGx.
+...xGx........xGx....xGx..
+xxxxGxxxxxxxxxxGxxxxxGx...
+xGGGGGGGGGGGGGGGGGGGGx....
+.xxxxxxxxxxxxxxxxxxxx.....`,
+dIgloo:`
+.........xxxxxx...........
+......xxxwwwwwwxxx........
+....xxwwwwwsWWWWWWxx......
+...xwwwwwwwsWWWWWWWWx.....
+..xwwsssssssssssssWWWx....
+..xwwwswwwwWsWWWWsWWWxx...
+.xwwwwswwwwWsWWWWsWWWWWxx.
+.xsssssssssssssssssxxxxxWx
+xwwwswwwwWsWWWWsWxxKKKKxWx
+xwwwswwwwWsWWWWsWxKKKKKxsx
+xwwwswwwwWsWWWWsxKKggKKxWx
+xsssssssssssssssxKKggKKxWx
+xwwwwwswwwWWsWWWxKKKKKKxWx
+xwwwwwswwwWWsWWWxKKKKKKxWx
+.xxxxxxxxxxxxxxxxxxxxxxxx.`,
+dHouse:`
+..........xx............
+.........xwwx....xxxx...
+........xwwwwx...xbbx...
+.......xwwbbwwx..xwbx...
+......xwwbbbbwwx.xbbx...
+.....xwwbrbbnbwwxxwbx...
+....xwwbbbbbbbbwwxbbx...
+...xwwbnbbggbbrbwwxbx...
+..xwwbbbbbbbbbbbbwwx....
+.xwwwwwwwwwwwwwwwwwwx...
+.xwxwwxwwwxwwwxwwxwwx...
+..xttttttttttttttttx....
+..xtxxxxttttttxxxxtx....
+..xtxygxtxxxxtxygxtx....
+..xtxgyxxrRRrxxgyxtx....
+..xtxxxxxrRRrxxxxxtx....
+..xttttttrRgrtttttrx....
+..xtptttprRRrptttptx....
+..xttttttrRRrttttttx....
+.xwwwwwwwwwwwwwwwwwwx...
+.xxxxxxxxxxxxxxxxxxxx...`,
+dDeer:`
+.x.x..x.x............
+.xbx.xbxbx...........
+..xbxbxbx............
+...xbbx..............
+..xbbbbxx............
+.xbwxbbtbx...........
+xrbbbbbttx...........
+xxbbbbbbx............
+..xxxrrrx............
+....xrgrxxxxxxxxxx...
+....xbrbbbbbbbbbbbxx.
+....xbbbbbbbbbbbbbwx.
+....xbbbwbbwbbwbbbwx.
+....xBbbbbbbbbbbbBxx.
+.....xBBBbbbbbBBBx...
+.....xBxxxxxxxxBx....
+.....xbx.xBx.xbxxBx..
+.....xbx.xBx.xbx.xBx.
+.....xbx.xBx.xbx.xBx.
+.....xxx.xxx.xxx.xxx.`,
+dSlide:`
+......xx......................
+.....xrrx.....................
+.....xrxx.....................
+.....xx.......................
+...xxxxxxx....................
+..xwwwwwwwxx..................
+..xcCcCcccwwxx................
+..xxxxxxxccccwwx..............
+...xWsWWxxxcccccwxx...........
+...xWsWWsWxxxccccccwxx........
+..xWWsWWsWWWxxxcccccccwxx.....
+..xssssssssssssxxccccccccwxxx.
+.xWWsWWWsWWWsWWWxxxcccccccccwx
+.xWWsWWWsWWWsWWWsWWxxxccccccCx
+xsssssssssssssssssssssxxxxxxxx
+xWsWWWsWWWsWWWsWWWsWWWsWWWsWWx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`,
+dBall:`
+.......xxxxxx.......
+.....xxrrggrrxx.....
+...xxrrrggggrrrxx...
+..xrrrrgggggggrrrx..
+.xrwrrggggggggrrrRx.
+.xrwrrggggggggrrrRx.
+xrwrrrggggggggrrrrRx
+xrrrrrggggggggrrrrRx
+xrrrrrggggggggrrrrRx
+xrrrrrggggggggrrrRRx
+.xrrrrggggggggrrrRx.
+.xRrrrggggggggrrRRx.
+..xRrrrggggggrrRRx..
+...xRrrggggggrRRx...
+....xRrrggggrRRx....
+.....xxRggggRxx.....
+......xxxxxxxx......
+......x.x..x.x......
+......x.x..x.x......
+......xxxxxxxx......
+......xbtbtbtx......
+......xBbBbBbx......
+.......xxxxxx.......`,
+dTrain:`
+...............................................wW.......
+.............................................xx.........
+.............................................xgx...xx...
+..xxxxxxxxxxxx....xxxxxxxxxxxx....xxxxxx.....xRx..xrrx..
+.xwwwwwwwwwwwwx..xwwwwwwwwwwwwx..xwwwwwwx....xRx..xRRx..
+.xCCCCCCCCCCCCx..xNNNNNNNNNNNNx..xRRRRRRxxxxxxxxxxxRRxx.
+.xCyyCyyCyyCyCx..xNyyNyyNyyNyNx..xRyyRyRrrrrrrrrrrrrrrrx
+.xCyyCyyCyyCyCx..xNyyNyyNyyNyNx..xRyyRyRrwrrrrrgrrrrrrRy
+.xCCCCCCCCCCCCxxxxNNNNNNNNNNNNxxxxRRRRRRrrrrrrrgrrrrrRRx
+.xcccccccccccCxxxxnnnnnnnnnnnNxxxxRRRRRRRRRRRRRRRRRRRRRx
+..xxxxxxxxxxxx....xxxxxxxxxxxx....xxxxxxxxxxxxxxxxxxxxxx
+...xGx....xGx......xGx....xGx......xGx..xGx...xGx..xGx..
+....x......x........x......x........x....x.....x....x...`,
+dFly:`
+...xxx..............................x.x.............x.x...
+..xrrrx...xx........................xbx.............xbx...
+.xrwwrx..xrx.......................xxbbx...........xxbbx..
+.xrFFrx.xrrx.....xxxxxxxxxxxxxxxxxxgbbbrxxxxxxxxxxxgbbbrx.
+xxrwwrxxrrrx...xx...........xbbbbbbbbbxx....xbbbbbbbbbxx..
+xrrrrrrrrrRxxxx.............xwbbbbbbbx......xwbbbbbbbx....
+xrrggrrrrRRx.................xbxxxxbx........xbxxxxbx.....
+.xRRRRRRRRx.................xbx...xbx.......xbx...xbx.....
+xxxGxxxGxxxxx..............xbx.....xbx.....xbx.....xbx....
+.xGGGGGGGGGx...............xx.......xx.....xx.......xx....`
+};
+const gdYardPics={};
+function gdYardPic(id){
+ if(gdYardPics[id])return gdYardPics[id];
+ const a=gdYardArt[id].trim().split('\n'),c=document.createElement('canvas'),ink={...gdYardInk,F:'#ffdaa5'};c.width=Math.max(...a.map(l=>l.length));c.height=a.length;const g=c.getContext('2d');
+ a.forEach((l,y)=>[...l].forEach((k,x)=>{if(ink[k]){g.fillStyle=ink[k];g.fillRect(x,y,1,1)}}));return gdYardPics[id]=c;
+}
+const gdYardUrl=id=>{if(id==='dFire'){const c=document.createElement('canvas');c.width=20;c.height=20;gdFire(c.getContext('2d'),10,19,1.3,1);return c.toDataURL()}return gdYardPic(id).toDataURL()};
+// Костёр рисуется каждый кадр
+function gdFire(g,x,y,t,k=1){
+ const u=k;g.fillStyle='#6e3d26';g.fillRect(x-7*u,y-2*u,14*u,2*u);g.fillStyle='#a8683a';g.fillRect(x-6*u,y-3*u,12*u,u);g.fillStyle='#1a1238';g.fillRect(x-8*u,y,16*u,1);
+ for(let i=0;i<9;i++){const p=i/8-.5,h=(9-Math.abs(p)*13)*(.72+.28*Math.sin(t*9+i*1.9)),w=u;if(h<1)continue;for(const [q,c] of [[1,'#d8391c'],[.75,'#ff8a2a'],[.45,'#ffd75e'],[.2,'#fff6cf']]){g.fillStyle=c;g.fillRect(Math.round(x+p*12*u),Math.round(y-3*u-h*q*u),w+1,Math.max(1,Math.round(h*q*u)))}}
+}
+function gdPut(g,id,x,y,t,k=1){
+ if(id==='dFire'){g.globalAlpha=.16+.04*Math.sin(t*7);g.fillStyle='#ffb04a';g.beginPath();g.ellipse(x,y-3,22*k,10*k,0,0,6.2832);g.fill();g.globalAlpha=1;gdFire(g,x|0,y|0,t,k);return}
+ const c=gdYardPic(id),w=c.width*k,h=c.height*k;let up=0;
+ if(id==='dPen')up=Math.abs(Math.sin(t*1.3))>.93?2:0;
+ g.fillStyle='#1b2358';g.globalAlpha=.35;g.fillRect(x-w/2+2|0,y-1|0,w-2|0,3);g.globalAlpha=1;
+ g.drawImage(c,x-w/2|0,y-h-up|0,w,h);
+ if(id==='dHouse'&&Math.sin(t*2)>-.4)for(let i=0;i<3;i++){const a=(t*.35+i/3)%1;g.globalAlpha=.55*(1-a);g.fillStyle='#e8eeff';g.fillRect(x+w*.31+Math.sin(t+i*2)*2|0,y-h+2-a*16|0,2+a*2|0,2+a*2|0);g.globalAlpha=1}
+}
+// То, что движется по небу и по горизонту: шар, поезд, упряжка
+function gdSky(g,list,W,G,t,narrow){
+ if(list.includes('dTrain')){const c=gdYardPic('dTrain'),len=W+c.width+(narrow?120:260),x=(t*26)%len-c.width;g.drawImage(c,x|0,G-c.height+3);for(let i=0;i<5;i++){const a=(t*.9+i/5)%1;g.globalAlpha=.6*(1-a);g.fillStyle='#e8eeff';const z=2+a*4|0;g.fillRect(x+46-a*22|0,G-c.height-a*12|0,z,z)}g.globalAlpha=1}
+ if(list.includes('dBall')){const c=gdYardPic('dBall');g.drawImage(c,W*(narrow?.62:.46)+Math.sin(t*.13)*W*.05|0,G*(narrow?.42:.12)+Math.sin(t*.6)*3|0)}
+ if(list.includes('dFly')){const c=gdYardPic('dFly'),len=W+c.width+(narrow?160:420),x=(t*48)%len-c.width,y=G*.34+Math.sin(t*1.1)*5;g.drawImage(c,x|0,y|0);g.fillStyle='#fff3b0';for(let i=0;i<8;i++){const a=(t*1.4+i/8)%1;g.globalAlpha=1-a;g.fillRect(x-a*34|0,y+5+Math.sin(i*5+t*3)*4|0,a<.5?2:1,1)}g.globalAlpha=1}
+}
+const gdSpots={
+ wide:{dHouse:[.1,.1],dSlide:[.29,.14],dFort:[.6,.12],dIgloo:[.86,.16],dDeer:[.44,.34],dSled:[.74,.46],dPen:[.2,.62],dFire:[.53,.68],dCat:[.62,.72]},
+ thin:{dHouse:[.16,.1],dSlide:[.5,.14],dIgloo:[.84,.12],dDeer:[.15,.46],dFort:[.5,.42],dSled:[.83,.5],dPen:[.2,.86],dFire:[.5,.84],dCat:[.8,.88]}
+};
+const gdYard=(()=>{
+ let far=null,key='';
+ function paintFar(W,H,G,skin){
+  far=document.createElement('canvas');far.width=W;far.height=H;const g=far.getContext('2d'),sky=nyLook(skin).sky,n=sky.length-1;
+  for(let y=0;y<G;y++){const k=y/G*n,i=Math.min(n-1,k|0),f=k-i;g.fillStyle=sky[i];g.fillRect(0,y,W,1);g.fillStyle=sky[i+1];for(let x=0;x<W;x++){const d=((x&3)*4+(y&3)*7+((x>>1)&1)*3)%16/16;if(f>d+.03)g.fillRect(x,y,1,1)}}
+  const img=gdYard.back;if(img.complete&&img.naturalWidth){const x=W>640?0:Math.max(W-640,Math.min(0,Math.round(.66*W-467)));for(let q=x;q<W;q+=640)g.drawImage(img,q,G-206)}
+  const snow=['#c3d5f7','#aec4f0','#93abe2','#7c93d3','#6379bd'];for(let y=G;y<H;y++){const k=(y-G)/(H-G)*(snow.length-1),i=k|0,f=k-i;for(let x=0;x<W;x++){const d=((x&3)*4+(y&3)*7+((x>>1)&1)*3)%16/16;g.fillStyle=snow[Math.min(snow.length-1,i+(f>d?1:0))];g.fillRect(x,y,1,1)}}
+  g.fillStyle='#f4f8ff';for(let x=0;x<W;x++)g.fillRect(x,G+Math.round(Math.sin(x*.05)*1.6+Math.sin(x*.017)*2),1,2);
+ }
+ return {back:Object.assign(new Image(),{src:plazaSrc}),draw(c,t){
+  const cw=c.clientWidth||600,ch=c.clientHeight||260,W=Math.ceil(cw/2),H=Math.ceil(ch/2),G=Math.round(H*(W<300?.5:.62)),skin=wnState(me).skin,k=[W,H,skin,gdYard.back.complete].join();if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+  if(k!==key){key=k;paintFar(W,H,G,skin)}
+  const g=c.getContext('2d'),list=gdDeco(me),thin=W<300,at=gdSpots[thin?'thin':'wide'];g.globalAlpha=1;g.imageSmoothingEnabled=false;g.drawImage(far,0,0);gdSky(g,list,W,G,t,thin);
+  list.filter(id=>at[id]).sort((a,b)=>at[a][1]-at[b][1]).forEach(id=>gdPut(g,id,W*at[id][0],G+8+(H-G-10)*at[id][1],t));
+ }};
+})();
+// На большом экране украшения стоят и на главной, вокруг ёлки, сундука и голема
+const gdPlazaSpots={dHouse:[.305,.03],dSlide:[.71,.02],dFort:[.415,.0],dIgloo:[.625,.0],dDeer:[.285,.36],dSled:[.735,.4],dPen:[.255,.62],dFire:[.7,.66],dCat:[.32,.66]};
+function gdPlaza(g,W,H,G,t){const l=gdDeco(me);l.filter(id=>gdPlazaSpots[id]).sort((a,b)=>gdPlazaSpots[a][1]-gdPlazaSpots[b][1]).forEach(id=>gdPut(g,id,W*gdPlazaSpots[id][0],G+7+(H-G)*.62*gdPlazaSpots[id][1],t))}
+// ---------- 2.1: прилавки ----------
+const gdArt=g=>g.chest?`<span class="icon">${nyChest(g.chest)}</span>`:icon(g.art);
+const gdSum=(ice,n)=>ice?wnPrice(n):coins(n);
+const gdBoxN=n=>num(n)+' '+boxWord(n);
+const storeTab=()=>`<div class="nyTabs storeTabs" role="group" aria-label="Разделы магазина">${[['buy','Витрина','shop'],['desk','Кабинет','desk'],['style','Стиль','felt'],['case','Кейс','pack'],['bag','Мои вещи','setA']].map(([k,t,i])=>btn('store',icon(i)+'<span>'+t+'</span>'+(k==='bag'?nyDot(gdHas()):k==='case'?nyDot(towerState(me).free):''),shopMode===k?'selected':'',k,false,'aria-pressed="'+(shopMode===k)+'"')).join('')}</div>`;
+const storeHead=()=>pageHead('shop','Магазин')+storeTab();
+// Строка прилавка: вся строка нажимается и открывает подробности
+function gdRow(g,bag){
+ const s=gdToday(me),left=gdLeft(me,g),price=gdPrice(me,g),sale=gdSale(me,g),have=s.bag[g.id]||0,on=s.aim===g.id?'Заряжена':s.run[g.id]?'Ещё '+gdBoxN(s.run[g.id]):'',poor=gdPurse(me,g.ice)<price;
+ const side=bag?`<span class="gdCost take">×${have}</span>`:left?`<span class="gdCost ${poor?'poor':''} ${sale?'sale':''}">${gdSum(g.ice,price)}</span>`:'<span class="gdCost none">Завтра</span>';
+ return `<li><button type="button" class="gdRow k-${g.kind} ${!bag&&!left?'gone':''}" data-act="gd-see" data-value="${g.id}"><span class="gdArt">${gdArt(g)}</span><span class="gdText"><b>${g.name}</b><span>${g.desc}</span>${on||!bag&&have?`<small>${[on,!bag&&have?'В запасе ×'+have:''].filter(Boolean).join(' · ')}</small>`:''}</span>${side}</button></li>`;
+}
+const gdKinds={aim:['На следующий бокс','Заряжаешь одну вещь, и она срабатывает на ближайшем школьном боксе.'],run:['На много боксов','Действуют вместе и тратятся с каждым открытым боксом.'],now:['Срабатывают сразу','']};
+const gdShelf=(ice,kind,title,note)=>{const [t,n]=gdKinds[kind];return `<div class="gdHead"><h2>${title||t}</h2>${(note??n)?`<p class="wn-sub">${note??n}</p>`:''}</div><ul class="gdList">${gdGoods.filter(g=>!!g.ice===ice&&g.kind===kind).map(g=>gdRow(g)).join('')}</ul>`};
+function gdDeal(ice){
+ const g=gdDealOf(ice),sale=gdSale(me,g),left=gdLeft(me,g);
+ return `<button type="button" class="gdDeal ${sale?'':'gone'}" data-act="gd-see" data-value="${g.id}"><span class="gdArt">${gdArt(g)}</span><span class="gdText"><small>Вещь дня</small><b>${g.name}</b><span>${g.desc}</span></span><span class="gdDealCost">${sale&&left?`<s>${gdSum(ice,ice?g.price:Math.ceil(g.price*(1-gdUp(me,'pal')*.03)/10)*10)}</s><span class="gdCost sale">${gdSum(ice,gdPrice(me,g))}</span>`:'<span class="gdCost none">Куплена</span>'}<small>Новая в полночь</small></span></button>`;
+}
+function shop(){
+ if(shopMode==='case')return casePage();
+ return `<section class="wrap inner store">${storeHead()}${({desk:storeDesk,style:storeStyle,bag:storeBag}[shopMode]||storeBuy)()}</section>`;
+}
+function storeStatus(){
+ const active=Game.active(me),used=Object.keys(active).filter(k=>active[k]>1),s=gdState(me);
+ const chips=[...used.map(k=>`<span>${icon(k==='coins'?'coin':'potion')}${k==='next'?'Следующий бокс ×'+active[k]:(k==='luck'?'Удача':'Коины')+' ×'+active[k]+', <span data-until="'+me[k]+'">'+timer(me[k])+'</span>'}</span>`),
+  ...(s.aim?[`<button type="button" data-act="gd-see" data-value="${s.aim}">${gdArt(gdById[s.aim])}${gdById[s.aim].name}</button>`]:[]),...Object.entries(s.run).map(([id,n])=>`<button type="button" data-act="gd-see" data-value="${id}">${gdArt(gdById[id])}${gdById[id].name}, ${n}</button>`)];
+ return chips.length?`<div class="gdNow"><b>Сейчас действует</b>${chips.join('')}</div>`:'';
+}
+function boostCard(item,bag){
+ const active=Game.active(me),j=item.id,n=bag?me.bag[j]:db.store.counts[j],has=active[item.type]>1,price=gdBoostPrice(me,item),enough=me.balance>=price;
+ const option=bag?btn('activate',has?'Уже активно':'Активировать','primary wide',j,has):btn('buy',n?('<span>Купить<span class="prep"> за</span></span>'+coins(price)):'Распродано','primary wide',j,!n||!enough);
+ return `<article class="goods ${!n?'sold':''}" ${theme([2,2,4,4,1,5][j])}>
+   <div class="merch">${item.type==='next'?chestImg():icon(item.type==='luck'?'potion':'coin')}<b>×${item.mult}</b></div>
+   <div><h3>${itemName(item)}</h3>${info(itemTime(item))}</div>
+   <div class="availability">${!bag&&n&&!enough?'Не хватает '+coins(price-me.balance):n?(bag?'В запасе · ':'В наличии · ')+n:'Нет в наличии'}</div>
+   ${option}</article>`;
+}
+function storeBuy(){
+ const goods=Game.items.slice().sort((a,b)=>Number(!!db.store.counts[b.id])-Number(!!db.store.counts[a.id]));
+ return `${storeStatus()}${gdDeal(false)}
+ <div class="gdHead"><h2>Бусты</h2><p class="wn-sub">${line('clock')} Новый завоз через <b id="stockTime">${timer(db.store.until)}</b></p></div><div class="shopGrid">${goods.map(x=>boostCard(x,false)).join('')}</div>
+ ${gdShelf(false,'aim')}${gdShelf(false,'run')}${gdShelf(false,'now')}
+ ${info('Купленное лежит в «Моих вещах», пока не применишь. Удача чаще даёт редкие карты и ценные мутации, с ×5 и ×10 карта будет минимум редкой. Бусты удачи не складываются.')}`;
+}
+function storeBag(){
+ const s=gdState(me),boosts=Game.items.filter(x=>me.bag[x.id]),mine=gdGoods.filter(g=>s.bag[g.id]);
+ return `${storeStatus()}${boosts.length?`<div class="gdHead"><h2>Бусты</h2></div><div class="shopGrid">${boosts.map(x=>boostCard(x,true)).join('')}</div>`:''}
+ ${mine.length?`<div class="gdHead"><h2>Вещи</h2><p class="wn-sub">Нажми на вещь, чтобы применить.</p></div><ul class="gdList">${mine.map(g=>gdRow(g,true)).join('')}</ul>`:''}
+ ${boosts.length||mine.length?'':`<div class="empty">${icon('lost')}<h3>Здесь пока пусто</h3>${info('Купи что-нибудь на витрине или в зимней лавке, и оно появится здесь.')}${link('shop','На витрину','primary')}</div>`}`;
+}
+function storeDesk(){
+ return `<div class="gdHead"><h2>Твой кабинет</h2><p class="wn-sub">Каждое улучшение остаётся навсегда и действует само.</p></div><ul class="gdUps">${gdUps.map(u=>{
+  const n=gdUp(me,u.id),full=n>4,price=u.price[n],poor=!full&&me.balance<price,at=k=>k||!u.none?u.at(k):u.none;
+  return `<li class="${full?'full':''}"><span class="gdArt">${icon({bell:'ring',sack:'sack'}[u.id]||u.id)}</span><div class="gdText"><b>${u.name}</b><span>${u.desc}</span><span class="gdPips" role="img" aria-label="Уровень ${n} из 5">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span></div>
+   <p class="gdStep"><b>${at(n)}</b>${full?'':line('right')+'<b class="next">'+at(n+1)+'</b>'}</p>${btn('gd-up',full?'Максимум':coins(price),'primary',u.id,full||poor,full?'':'aria-label="'+u.name+': уровень '+(n+1)+' за '+num(price)+' коинов"')}</li>`}).join('')}</ul>`;
+}
+// ---------- Оформление ----------
+const gdFramed=(id,face=avatar(idx))=>`<span class="frame" ${id?'data-frame="'+id+'"':''}>${face}</span>`;
+const gdPic=x=>({
+ paint:()=>`<img alt="" draggable="false" data-paint="${x.id}" src="${gdChestDone[x.id]||nyChests[0]}" ${gdChestDone[x.id]?'':'class="wait"'}>`,
+ burst:()=>`<span class="gdFling">${[0,1,2,3,4].map(i=>gdBitArt(x.id,gdPaints[x.id][1][i%gdPaints[x.id][1].length])).join('')}</span>`,
+ fall:()=>`<span class="gdFling sky">${[0,1,2,3,4].map(i=>gdBitArt(x.id,gdPaints[x.id][1][i%gdPaints[x.id][1].length])).join('')}</span>`,
+ frame:()=>gdFramed(x.id),deco:()=>`<img alt="" draggable="false" src="${gdYardUrl(x.id)}">`
+}[x.slot]());
+function gdTile(x){
+ const s=gdState(me),own=s.own.includes(x.id),on=own&&(x.slot==='deco'?!s.hide.includes(x.id):s.wear[x.slot]===x.id),poor=gdPurse(me,x.ice)<x.price,many=x.slot==='deco';
+ return `<li class="gdTile p-${x.slot} ${on?'on':''}"><span class="gdPic">${gdPic(x)}</span><b>${x.name}</b>${btn(own?'gd-wear':'gd-style',own?(on?(many?'Убрать':'Снять'):many?'Поставить':'Надеть'):gdSum(x.ice,x.price),'wn-btn '+(on?'wn-selected':'')+(!own&&poor?' poor':''),x.id,false,`aria-label="${x.name}: ${own?(on?'убрать':'надеть'):'купить за '+num(x.price)}"`)}</li>`;
+}
+const gdRack=slot=>{const g=gdLooks[slot],own=g.list.filter(x=>gdState(me).own.includes(x.id)).length;return `<div class="gdHead"><h2>${g.title}<i>${own}/${g.list.length}</i></h2><p class="wn-sub">${g.note}</p></div><ul class="gdRack">${g.list.map(gdTile).join('')}</ul>`};
+const storeStyle=()=>{setTimeout(gdPaintIn,60);return ['paint','burst','frame'].map(gdRack).join('')};
+// Крашеные боксы считаются по одному, чтобы страница не замирала
+function gdPaintIn(){const e=document.querySelector('img[data-paint].wait');if(!e)return;const src=gdChest(e.dataset.paint);if(!gdChestDone[e.dataset.paint]){setTimeout(gdPaintIn,120);return}e.src=src;e.classList.remove('wait');setTimeout(gdPaintIn,16)}
+// ---------- Зимняя лавка ----------
+function gdSkyUrl(skin){
+ const key='sky'+skin;if(gdYardPics[key])return gdYardPics[key];
+ const c=document.createElement('canvas'),W=c.width=72,H=c.height=44,g=c.getContext('2d'),q=nyLook(skin);
+ q.sky.forEach((x,i)=>{g.fillStyle=x;g.fillRect(0,i*6,W,7)});q.tones.forEach((x,k)=>{g.fillStyle=x;g.globalAlpha=.6;for(let i=0;i<W;i+=2){const y=6+k*5+Math.sin(i*.16+k*2)*3;g.fillRect(i,y|0,2,4)}});g.globalAlpha=1;
+ g.fillStyle='#fff';for(let i=0;i<14;i++)g.fillRect(i*37%W,i*11%22,1,1);g.fillStyle='#dfeaff';g.fillRect(0,31,W,H);g.fillStyle='#a9c0ee';g.fillRect(0,36,W,H);
+ for(const x of [10,24,58]){g.fillStyle='#123a34';for(let i=0;i<12;i++)g.fillRect(x-(i>>1),19+i,(i>>1)*2+1,1);g.fillStyle='#f4f8ff';g.fillRect(x-1,20,2,1)}
+ g.fillStyle='#8a2440';g.fillRect(35,24,14,9);g.fillStyle=(q.chest||['#ffce5c'])[0];g.fillRect(35,27,14,1);g.fillRect(41,26,2,3);return gdYardPics[key]=c.toDataURL();
+}
+function gdSkins(w){
+ return `<div class="gdHead"><h2>Небо над площадью<i>${w.owned.length}/${wnSkinIds.length}</i></h2><p class="wn-sub">Меняет небо, сияние и свет сундука на главной. Ещё два вида отдаёт голем.</p></div><ul class="gdRack">${wnGoods.filter(g=>g.skin).map(g=>{
+  const own=w.owned.includes(g.skin),on=own&&w.skin===g.skin;return `<li class="gdTile p-sky ${on?'on':''}"><span class="gdPic"><img alt="" src="${gdSkyUrl(g.skin)}"></span><b>${g.name}</b>${btn(own?'wnWear':'gd-skin',own?(on?'Снять':'Надеть'):wnPrice(g.price),'wn-btn '+(on?'wn-selected':'')+(!own&&w.flakes<g.price?' poor':''),own?(on?'':g.skin):g.id)}</li>`}).join('')}</ul>`;
+}
+function gdLavka(s,w){
+ const n=gdDeco(me).length,any=gdState(me).own.some(id=>gdStyle[id].slot==='deco');
+ return `<div class="gdYard"><canvas id="yard" aria-label="Школьный двор, украшений: ${n}" role="img"></canvas><div class="gdYardBar"><h1>Зимняя лавка</h1><div class="wn-wallet"><small>Твои снежинки</small>${wnPrice(w.flakes)}</div></div>${any?'':'<p>Двор пока пустой. Украшения ждут ниже.</p>'}</div>
+ <div class="wn-how">${wnFlake()}<p>Снежинки дают за каждый бокс, от <b>2 до 24</b>, за рыбалку, снежки и задания дня.</p>${link('bag','Мои вещи '+line('right'),'wn-inline')}</div>
+ ${gdDeal(true)}${gdShelf(true,'now','Припасы')}${gdShelf(true,'aim')}${gdShelf(true,'run')}${gdRack('deco')}${gdRack('fall')}${gdSkins(w)}`;
+}
+// ---------- Окно вещи ----------
+let gdSubj='';
+function gdOdds(g){
+ if(g.lost)return gdLostOdds().map(x=>[x.g.name,x.p,'']);
+ if(g.kind!=='aim')return [];
+ const r=g.id==='book'?(gdSubj?{fit:gdOf(gdSubj)}:null):g.rule(me,gdState(me));if(!r)return [];
+ if(r.floor||r.fit){const o=Game.odds(1,r.floor||0,r.fit||null);return rarity.map((t,i)=>[t,sum(Game.cards.map(c=>c.r===i?o[c.id]:0)),tints[i]]).filter(x=>x[1]>0)}
+ if(typeof r.mut==='string'){const p=Game.mutationPpm(1),l=Game.mutations.filter(m=>(r.mut==='ny'?m.id>16:m.id>5&&m.id!==15)&&p[m.id]),t=sum(l.map(m=>p[m.id]));return l.map(m=>[m.name,p[m.id]/t,m.color]).sort((a,b)=>b[1]-a[1])}
+ return [];
+}
+function gdDialog(id,title=''){
+ const g=gdById[id],s=gdToday(me);if(!g)return;
+ const have=s.bag[id]||0,left=gdLeft(me,g),price=gdPrice(me,g),miss=price-gdPurse(me,g.ice),sale=gdSale(me,g),loaded=s.aim===id,run=s.run[id]||0,why=gdWhy(me,g),book=id==='book',need=book&&!gdSubj,odds=gdOdds(g),plan=loaded?gdPlan(me,0):null;
+ const verb=g.kind==='aim'?'Зарядить':'Применить',buyOff=!left||miss>0,swap=g.kind==='aim'&&s.aim&&!loaded?gdById[s.aim].name:'';
+ const note=!left&&!have?'Сегодня закончилась. Завтра привезут ещё':miss>0&&!have&&left?'Не хватает '+(g.ice?num(miss)+' '+nyForm(miss,'снежинки','снежинок','снежинок'):num(miss)+' '+nyForm(miss,'коина','коинов','коинов')):why&&!(loaded&&!book)?why:need?'Сначала выбери предмет':swap?'Сейчас заряжена другая вещь: «'+swap+'». Она вернётся в запас':'';
+ showDialog('gd',`<div class="gdSee k-${g.kind}">${title?`<p class="gdFound">${title}</p>`:''}<span class="gdArt">${gdArt(g)}</span><h2 id="popup-title">${g.name}</h2><p>${g.desc}</p>
+ <dl class="gdFacts">${g.kind==='run'?`<div><dt>Хватает на</dt><dd>${gdBoxN(gdRunN(me,g))}</dd></div>`:''}${run?`<div><dt>Сейчас осталось</dt><dd>${gdBoxN(run)}</dd></div>`:''}${loaded?`<div><dt>Заряжена</dt><dd>${plan?.hold||(book?subjects[s.subj].name:'сработает на следующем боксе')}</dd></div>`:''}<div><dt>В запасе</dt><dd>${have}</dd></div><div><dt>Сегодня в продаже</dt><dd>${left} из ${g.day}</dd></div></dl>
+ ${book?`<div class="gdSubj" role="group" aria-label="Предмет">${gdSubjects.map(k=>btn('gd-subj',icon(subjects[k].icon)+subjects[k].short,k===gdSubj?'selected':'',k,false,'aria-pressed="'+(k===gdSubj)+'"')).join('')}</div>`:''}
+ ${odds.length?`<details class="orbOdds"><summary>${g.lost?'Что внутри и с каким шансом':'Шансы'}</summary><ul>${odds.map(([t,p,c])=>`<li ${c?'style="--o:'+c+'"':''}><b>${t}</b><span>${pct(p)}</span></li>`).join('')}</ul></details>`:''}
+ ${note?`<p class="gdNote">${note}</p>`:''}
+ ${have?btn('gd-use',verb,'primary wide',id,!!why||need)+(left?btn('gd-stock','Купить ещё за '+gdSum(g.ice,price),'secondary wide',id+':'+price,buyOff):''):left?btn('gd-buy','<span>'+verb+' за</span>'+gdSum(g.ice,price),'primary wide '+(sale?'sale':''),id+':'+price,buyOff||!!why||need)+btn('gd-stock','Купить про запас','secondary wide',id+':'+price,buyOff):''}
+ ${loaded?btn('gd-out','Вынуть и вернуть в запас','textButton',id):btn('close','Закрыть','textButton')}</div>`,'gdWindow');
+}
+function gdShow(id,r){
+ if(r.list){closeDialog();paint();catchDialog(gdById[id].name,r.list,true);return}
+ paintBack();if(r.found){gdDialog(r.found.id,'В коробке лежала');a21Play('chime');sparks.burst(modal.querySelector('.gdArt'),['#ffc845','#7fe0ff','#ffffff'],44,90,'star');return}
+ closeDialog();a21Play(gdById[id].kind==='now'?'prize':'stamp',3);toast(r.text);if(gdById[id].strike)setTimeout(()=>{plaza.hit(gdById[id].strike)},60);
+}
+function gdBuyStyle(id,skin){
+ const x=skin?wnGoods.find(g=>g.id===id):gdStyle[id];if(!x)return;const ice=skin||x.ice,miss=x.price-gdPurse(me,ice);
+ showDialog('gd-style',`<div class="gdSee">${`<span class="gdPic p-${skin?'sky':x.slot}">${skin?`<img alt="" src="${gdSkyUrl(x.skin)}">`:gdPic(x)}</span>`}<h2 id="popup-title">${x.name}</h2><p>${skin?x.desc:gdLooks[x.slot].note}</p><p class="wn-sub">Останется навсегда, снять и надеть можно в любой момент.</p>${miss>0?`<p class="gdNote">Не хватает ${ice?num(miss)+' '+nyForm(miss,'снежинки','снежинок','снежинок'):num(miss)+' '+nyForm(miss,'коина','коинов','коинов')}</p>`:''}
+ ${btn(skin?'wnBuy':'gd-styleBuy','<span>Купить за</span>'+gdSum(ice,x.price),'primary wide',id,miss>0)}${btn('close','Закрыть','textButton')}</div>`,'gdWindow');gdPaintIn();
+}
+function gdAction(a,v){
+ if(busy)return;
+ if(a==='see'){gdSubj=v==='book'&&gdState(me).aim==='book'?gdState(me).subj:'';gdDialog(v);return}
+ if(a==='subj'){if(!gdSubjects.includes(v))return;const y=modal.scrollTop;gdSubj=v;gdDialog('book');modal.scrollTop=y;return}
+ if(a==='style'){gdBuyStyle(v);return}
+ if(a==='skin'){gdBuyStyle(v,true);return}
+ return writeTurn(()=>{
+  const [id,shown]=v.split(':'),s=gdState(me);
+  switch(a){
+  case 'buy':case 'stock':{
+   const g=gdById[id];if(!g)return;if(+shown!==gdPrice(me,g)){gdDialog(id);toast('Цена изменилась, проверь ещё раз');return}
+   const err=gdBuy(me,id);if(err){gdDialog(id);toast(err);return}
+   let r=null;if(a==='buy'){r=gdUse(me,id,{subj:gdSubj});if(r.error)r=null}
+   if(!save())return;a21Play('coin');
+   if(r){gdShow(id,r);break}
+   paintBack();gdDialog(id);sparks.burst(modal.querySelector('.gdArt'),g.ice?['#a9d0ff','#ffffff']:['#ffc845','#ffeb9a'],26,70,'star');toast('«'+g.name+'» в «Моих вещах»');break}
+  case 'use':{const r=gdUse(me,id,{subj:gdSubj});if(r.error){gdDialog(id);toast(r.error);return}if(!save())return;gdShow(id,r);break}
+  case 'out':{if(s.aim!==id)return;s.bag[id]=wnAdd(s.bag[id]||0,1);s.aim='';if(!save())return;closeDialog();paintBack();toast('«'+gdById[id].name+'» снова в запасе');break}
+  case 'up':{const at=[...document.querySelectorAll('[data-act="gd-up"]')].findIndex(b=>b.dataset.value===id);if(!gdUpBuy(me,id)||!save())return;paintBack();a21Play('chime');const el=document.querySelectorAll('.gdUps li')[at];sparks.burst(el?.querySelector('.gdPips'),['#ffc845','#fff0a8','#ffffff'],36,80,'star');el?.querySelector('button')?.focus({preventScroll:true});toast(gdUps.find(u=>u.id===id).name+': уровень '+gdUp(me,id));break}
+  case 'styleBuy':{const x=gdStyle[id];if(!gdStyleBuy(me,id)||!save())return;closeDialog();paintBack();a21Play('prize');const el=document.querySelector(`[data-act="gd-wear"][data-value="${id}"]`)?.closest('li');if(x.slot==='burst')sparks.fling(el,id,30,95);else sparks.burst(el,['#ffc845','#ffffff','#a9d0ff'],36,85,'star');toast(x.name+(x.slot==='deco'?' теперь во дворе':': куплено и надето'));break}
+  case 'wear':{if(!gdStyleWear(me,id)||!save())return;paintBack();a21Play('stamp',2);break}
+  }
+ });
+}
+// ---------- Что действует на главной ----------
+function gdChips(){
+ const s=gdState(me),k=nyState(me).sel,plan=gdPlan(me,k),row=[];
+ if(s.aim){const g=gdById[s.aim],hold=gdPlan(me,0).hold;row.push(`<button type="button" class="${hold||k?'hold':'hot'}" data-act="gd-see" data-value="${g.id}" title="${g.name}: ${hold||(k?'ждёт школьный бокс':'сработает на следующем боксе')}" aria-label="${g.name}: ${hold||(k?'ждёт школьный бокс':'сработает на следующем боксе')}">${gdArt(g)}</button>`)}
+ for(const [id,n] of Object.entries(s.run))row.push(`<button type="button" data-act="gd-see" data-value="${id}" title="${gdById[id].name}: ещё ${gdBoxN(n)}" aria-label="${gdById[id].name}: ещё ${gdBoxN(n)}">${gdArt(gdById[id])}<b data-fx="${id}">${n}</b></button>`);
+ if(row.length>5)row.splice(4,99,`<button type="button" class="fxMore" data-go="bag" title="Все вещи в деле" aria-label="Ещё ${row.length-4}, открыть «Мои вещи»">+${row.length-4}</button>`);
+ return row.length?`<div class="fxRow" role="group" aria-label="Вещи в деле">${row.join('')}</div>`:'';
+}
+function gdAbout(k){
+ const plan=gdPlan(me,k);if(plan.aim)return plan.aim.id==='book'?'Учитель предмета «'+subjects[gdState(me).subj].name+'»':plan.aim.desc.split('. ')[0].replace(/\.$/,'');
+ return k?nyBoxes[k].about:'Бесплатно каждые '+(gdWait(me)/1000).toLocaleString('ru-RU')+(gdWait(me)===3000?' секунды':gdWait(me)===2000?' секунды':' сек.');
+}
+const gdNotes=x=>[x.aim?'Сработало: '+x.aim.name:'',x.dup?'Вторая такая же карта уже в коллекции':'',x.coins?'Прибавка от вещей: +'+num(x.coins)+' коинов':'',x.ended.length?'Закончилось: '+x.ended.join(', '):''].filter(Boolean);
 // ---------- Ивент: буря, пропуск, витрина ----------
 // Четвёртая карта, секретная, достаётся только на 20 уровне пропуска: её портрет лежит отдельно от листов с учителями
 const wCardTier=[1,2,5,6],wCardOdds=['54%','32%','14%','Ур. 20'];
