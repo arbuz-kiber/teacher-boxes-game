@@ -1258,6 +1258,7 @@ dialog.yearWindow{width:100vw;height:100dvh;max-width:none;max-height:none;paddi
 @media(max-width:760px){.goTiles.wrap>:last-child:nth-child(odd){grid-column:1/-1}}
 .jobs .wn-progress b,.jobs .wn-progress span,.wishNow .wn-progress span{white-space:nowrap}
 #toast{bottom:calc(var(--dock) + 30px + env(safe-area-inset-bottom))}
+.postUnknown{display:grid;place-items:center;background:#0f2f3b}.postUnknown>*{width:58%;height:auto}.rankFace .postUnknown>*{width:70%}
 </style>
 </head>
 <body>
@@ -6490,7 +6491,10 @@ const towers=[
  {name:'Маслик',r:4,note:'разраб',skill:['Хотфикс','Раз в 8 секунд чинит башню на 3% здоровья, а ближайший враг подвисает и бьёт слабее.']},
  {name:'🍅',r:6,note:'🍅'.repeat(26),skill:['Томатный дождь','Раз в 10 секунд помидоры падают на пятерых врагов и оставляют лужу. Обычные броски бьют по площади.']}
 ];
-const CASE=1000,caseShare=[50,28,14,6.2,1.5,0,.3];
+const CASE=1000,caseShare=[50.15,28,14,6.2,1.5,0,.15];
+// Кто такой секретный ученик, видно только тем, у кого он уже есть. До этого вместо него знак секретной редкости.
+const towerHidden=i=>towers[i].r===6&&!Object.entries(me.tw?.inv||{}).some(([c,n])=>n>0&&Battle.postOf(+c)===i);
+const postUnknown=i=>`<span class="painting postUnknown">${badges[towers[i].r]}</span>`;
 const caseOdds=towers.map((t,i)=>i?caseShare[t.r]/100/towers.filter((x,j)=>j&&x.r===t.r).length:0);
 function towerState(p){
  const o=p.tw&&typeof p.tw==='object'?p.tw:{},n=x=>Number.isSafeInteger(x)&&x>0?x:0,max=towers.length*Battle.POSTMUTS;
@@ -6558,8 +6562,8 @@ const caseRoll=(rnd=Math.random)=>{
  const ppm=Game.mutationPpm(1).slice(0,17);let y=rnd()*1e6,m=0;for(let k=ppm.length-1;k>0;k--){if(k===15)continue;if(y<ppm[k]){m=k;break}y-=ppm[k]}
  return i*Battle.POSTMUTS+m;
 };
-const STOP=58,caseStrip={tiles:null,at:0,won:false};
-const caseTile=(c,on)=>{const t=towers[Battle.postOf(c)],m=Battle.postMut(c);return `<span class="caseTile mut${m} ${on?'won':''}" style="--t:${tints[t.r]};--mut:${Game.mutations[m].color}"><span class="caseFace">${postPainting(Battle.postOf(c))}</span><b>${t.name}</b><small>${m?Game.mutations[m].name:rarity[t.r]}</small></span>`};
+const STOP=58,caseStrip={tiles:null,at:0,won:false,veil:false};
+const caseTile=(c,on)=>{const i=Battle.postOf(c),t=towers[i],m=Battle.postMut(c),veil=t.r===6&&(caseStrip.veil||towerHidden(i));if(veil)return `<span class="caseTile mut0 ${on?'won':''}" style="--t:${tints[t.r]}"><span class="caseFace">${postUnknown(i)}</span><b>???</b><small>${rarity[t.r]}</small></span>`;return `<span class="caseTile mut${m} ${on?'won':''}" style="--t:${tints[t.r]};--mut:${Game.mutations[m].color}"><span class="caseFace">${postPainting(Battle.postOf(c))}</span><b>${t.name}</b><small>${m?Game.mutations[m].name:rarity[t.r]}</small></span>`};
 const freshTiles=()=>Array.from({length:STOP+8},()=>caseRoll());
 function casePage(tabs){
  const s=towerState(me),free=s.free>0,miss=CASE-me.balance;
@@ -6571,7 +6575,7 @@ function casePage(tabs){
  <div class="caseActions" id="caseActions">${btn('caseOpen',free?'Открыть бесплатно':'<span>Крутить за</span>'+coins(CASE),'primary caseGo','',!free&&miss>0)}
   <p class="note">${free?'Бесплатных кейсов: '+s.free:miss>0?'Не хватает '+num(miss)+' шейк-коинов':'Открыто кейсов: '+num(s.opened)}</p></div></div>
  <div class="arHead caseWho"><h2>Кто внутри</h2>${link('arena','Мои башни '+line('right'),'secondary')}</div>
- <ul class="caseOdds">${towers.map((t,i)=>i?`<li style="--t:${tints[t.r]}"><span class="rankFace">${postPainting(i)}</span><div><b>${t.name}</b><span>${rarity[t.r]}</span></div><strong>${pct(caseOdds[i])}</strong></li>`:'').join('')}</ul>
+ <ul class="caseOdds">${towers.map((t,i)=>i?`<li style="--t:${tints[t.r]}"><span class="rankFace">${towerHidden(i)?postUnknown(i):postPainting(i)}</span><div><b>${towerHidden(i)?'???':t.name}</b><span>${rarity[t.r]}</span></div><strong>${pct(caseOdds[i])}</strong></li>`:'').join('')}</ul>
  ${info('Мутации выпадают с теми же шансами, что у карт. Бусты удачи на кейс не действуют.')}</section>`;
 }
 function caseOpen(){
@@ -6579,10 +6583,10 @@ function caseOpen(){
  const s=towerState(me),free=s.free>0;
  if(!free&&me.balance<CASE){closeDialog();paint();toast('Не хватает '+num(CASE-me.balance)+' шейк-коинов');return}
  // Ученик выбирается и сохраняется до анимации: закрытая вкладка его не отнимет.
- const code=caseRoll(),fresh=!s.inv[code];
+ const code=caseRoll(),fresh=!s.inv[code];caseStrip.veil=towers.some((t,i)=>t.r===6&&towerHidden(i));
  if(free)s.free--;else me.balance-=CASE;
  s.inv[code]=(s.inv[code]||0)+1;s.opened++;
- if(!save())return;
+ if(!save()){caseStrip.veil=false;return}
  caseSpin(code,fresh);
 }
 let caseSkip=null;
@@ -6603,7 +6607,7 @@ async function caseSpin(code,fresh){
   if(strip.isConnected){await wait(strip.animate([go(off),go(STOP)],{duration:260,easing:'ease-out',fill:'forwards'}),500);strip.children[STOP].classList.add('won');winter.burst(strip.children[STOP],[tints[towers[Battle.postOf(code)].r],'#fff'],60,120)}
   sound('win');await new Promise(r=>setTimeout(r,650));
  }
- caseSkip=null;busy=false;paint();caseWin(code,fresh);
+ caseSkip=null;busy=false;caseStrip.veil=false;paint();caseWin(code,fresh);
 }
 function caseWin(code,fresh){
  const s=towerState(me),t=towers[Battle.postOf(code)],m=Game.mutations[Battle.postMut(code)],free=s.free>0,can=free||me.balance>=CASE;
@@ -7314,7 +7318,7 @@ async function saySend(form){
 // Окно открывается один раз после обновления. Для следующего выпуска поменять VERSION и news, а late очистить.
 // Мелкое дополнение дописать в конец late: кто уже видел прошлое, увидит только новое.
 const VERSION='2.0';
-const late=[],RELEASE=late.at(-1)?.[0]||VERSION;
+const late=[['2.0.1','eye','Секрет в кейсе','В кейсе учеников спрятана секретная карта, шанс 0,15%. Кто это, узнает только тот, кто её выбьет.']],RELEASE=late.at(-1)?.[0]||VERSION;
 const news=[
  ['chest4','Новогодняя площадь','Новый главный экран: ёлка, салют, школьные часы и отсчёт до Нового года. Все разделы теперь внизу.'],
  ['golem','Хранитель часов','Ледяной голем заморозил куранты. Каждый бокс бьёт по нему. Двенадцать ударов, двенадцать наград.'],
